@@ -12,7 +12,7 @@
         <div class="max-w-117 mx-5.25">
 
             <h1 class="text-3xl text-blue-600 font-bold text-center mb-8">
-                Halaman Form Barang
+                Form Barang
             </h1>
 
             <form action="{{ route('barang.store') }}" method="post">
