@@ -8,9 +8,9 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/profile', function(){
-    return view('profile');
-})->name('page.profile');
+
+
+
 
 Route::get('/mobil', function(){
     //return view('mobil');
@@ -23,12 +23,21 @@ Route::get('mobil/{param}', function($param){
 });
 
 
-//Route::get('/motor', [MotorController::class, 'index']);//route tanpa nama
-//Route::get('/motor', [MotorController::class, 'index'])->name('motor.page');//route dengan nama route motor.page
+Route::get('/motor', [MotorController::class, 'index']);//route tanpa nama
+Route::get('/motor', [MotorController::class, 'index'])->name('motor.page');//route dengan nama route motor.page
 
-//Route::get('/motor', [MotorController::class, 'motor'])->name('motor');//motor:nama fungsi, ->name('motor'):nama route
-//Route::get('/motor', [MotorController::class, 'index'])->name('motor.page');
+Route::get('/motor', [MotorController::class, 'motor'])->name('motor');//motor:nama fungsi, ->name('motor'):nama route
+
+Route::middleware('agemiddleware')->group(function(){
+    Route::get('/motor', [MotorController::class, 'halamanPertama'])->name('motor.page');
+    Route::get('/profile', function(){
+    return view('profile');
+})->name('page.profile');
+});
+
+
+
 Route::resource('/barang', BarangController::class);
-//Route::post('/kirim', [MotorController::class,'kirim'])->name('kirim');
+Route::post('/kirim', [MotorController::class,'kirim'])->name('kirim');
 
 
