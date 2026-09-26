@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Location;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Pest\Support\View;
 
 class LocationController extends Controller
 {
@@ -11,7 +14,9 @@ class LocationController extends Controller
      */
     public function index()
     {
-        return view('locations.index');
+        //$locations = Location::all();
+        $locations = Location::paginate(5);
+        return view('locations.index', compact('locations'));
     }
 
     /**
@@ -27,15 +32,32 @@ class LocationController extends Controller
      */
     public function store(Request $request)
     {
-        //
+
+        $request->validate([
+            'location' => ['string', 'required', 'min:3', 'max:30'],
+            'size' => ['required', 'in:small,medium,large'],
+            'notes' => ['nullable']
+        ]);
+
+        $simpan = [
+            'uuid' => Str::uuid(),
+            'location_name' => $request->location,
+            'size' => $request->size,
+            'notes' => $request->notes
+        ];
+
+        Location::create($simpan);
+        return back()->with('success', 'Location have been Created');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show($param)
     {
-        //
+        $data = Location::where('uuid', $param)->firstOrFail();
+        return View('locations.detail', compact('data'));
+        //return $data;
     }
 
     /**
@@ -49,16 +71,32 @@ class LocationController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, $param)
     {
-        //
+        $request->validate([
+            'location' => ['string', 'required', 'min:3', 'max:30'],
+            'size' => ['required', 'in:small,medium,large'],
+            'notes' => ['nullable']
+        ]);
+        $simpan = [
+            'uuid' => Str::uuid(),
+            'location_name' => $request->location,
+            'size' => $request->size,
+            'notes' => $request->notes
+        ];
+
+        $data=Location::where('uuid', $param)->first();
+        $data->update($simpan);
+        return redirect()->route('locations.show', $data->uuid)->with('success','Data have been updated');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy($param)
     {
-        //
+         $data=Location::where('uuid', $param)->first();
+         $data->delete();
+         return redirect()->route('locations.index')->with('success','Data have been updated');
     }
 }
