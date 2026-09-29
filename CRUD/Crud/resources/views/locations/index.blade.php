@@ -42,15 +42,19 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach($locations as $location)
-                            <tr class="text-slate-700 dark:text-slate-100">
-                                <td class="px-8 py-2 text-start">{{$location->location_name}}</td>
-                                <td class="px-8 py-2 text-start">10</td>
-                                <td class="px-8 py-2 text-start">
-                                    <a href="{{route('locations.show', $location->uuid)}}">Detail</a>
-                                </td>
-                            </tr>
-                            @endforeach
+                            @forelse($locations as $location)
+                                <tr class="text-slate-700 dark:text-slate-100">
+                                    <td class="px-8 py-2 text-start">{{ $location->location_name }}</td>
+                                    <td class="px-8 py-2 text-start">{{ $location->items_count }} item</td>
+                                    <td class="px-8 py-2 text-start">
+                                        <a href="{{ route('locations.show', $location->uuid) }}">Detail</a>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr class="text-slate-700 dark:text-slate-100">
+                                    <td colspan="4" class="text-center py-12">Item Not Found</td>
+                                </tr>
+                            @endforelse
                         </tbody>
                     </table>
                     <div class="p-6">{{ $locations }}</div>

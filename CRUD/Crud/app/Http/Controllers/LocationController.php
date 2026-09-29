@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Location;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+
+use App\Models\Location;
 use Pest\Support\View;
 
 class LocationController extends Controller
@@ -15,7 +16,8 @@ class LocationController extends Controller
     public function index()
     {
         //$locations = Location::all();
-        $locations = Location::paginate(5);
+       // $locations = Location::paginate(5);
+        $locations = Location::withCount('items')->paginate(5);
         return view('locations.index', compact('locations'));
     }
 
@@ -97,6 +99,6 @@ class LocationController extends Controller
     {
          $data=Location::where('uuid', $param)->first();
          $data->delete();
-         return redirect()->route('locations.index')->with('success','Data have been updated');
+         return redirect()->route('locations.index')->with('success','Data have been deleted');
     }
 }
