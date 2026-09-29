@@ -1,0 +1,18 @@
+<?php
+
+namespace App;
+
+use OpenApi\Attributes as OA;
+
+#[OA\Info(
+    title: 'WebApp API',
+    version: '1.0.0',
+    description: 'API WebApp Laravel'
+)]
+#[OA\Server(
+    url: 'http://127.0.0.1:8001',
+    description: 'Local Development Server'
+)]
+class OpenApi
+{
+}
