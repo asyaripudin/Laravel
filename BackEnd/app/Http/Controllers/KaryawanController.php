@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\{JsonResponse, Request};
+use Illuminate\Support\Facades\{Auth, Log};
 
 use App\Models\Karyawan;
 use OpenApi\Attributes as OA;
@@ -14,6 +15,7 @@ class KaryawanController extends Controller
         path: '/api/karyawans',
         summary: 'Menampilkan daftar user aktif',
         tags: ['Karyawans'],
+        security: [['bearerAuth' => []]],
         responses: [
             new OA\Response(
                 response: 200,
@@ -26,6 +28,21 @@ class KaryawanController extends Controller
         $karyawans = Karyawan::whereHas('user', function ($query) {
             $query->where('is_active', true);
         })->get();
+
+        $user = Auth::user();
+        $role = $user->role;
+        $username = $user->username;
+
+        Log::info('GetKaryawan dipanggil', [
+            'role' => $role,
+            'username' => $username
+        ]);
+
+        return response()->json([
+            'role' => $role,
+            'username' => $username,
+            'data' => $karyawans
+        ]);
 
         return response()->json($karyawans);
     }
