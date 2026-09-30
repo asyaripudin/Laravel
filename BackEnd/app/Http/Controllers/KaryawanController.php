@@ -1,0 +1,274 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\{JsonResponse, Request};
+
+use App\Models\Karyawan;
+use OpenApi\Attributes as OA;
+
+class KaryawanController extends Controller
+{
+
+    #[OA\Get(
+        path: '/api/karyawans',
+        summary: 'Menampilkan daftar user aktif',
+        tags: ['Karyawans'],
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: 'Daftar karyawan'
+            )
+        ]
+    )]
+    public function index(): JsonResponse
+    {
+        $karyawans = Karyawan::whereHas('user', function ($query) {
+            $query->where('is_active', true);
+        })->get();
+
+        return response()->json($karyawans);
+    }
+
+    #[OA\Post(
+        path: '/api/karyawans',
+        summary: 'Membuat karyawan baru',
+        tags: ['Karyawans'],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: [
+                    'nik',
+                    'nama',
+                    'jenis_kelamin',
+                    'tempat_lahir',
+                    'tanggal_lahir',
+                    'status',
+                    'alamat',
+                    'email',
+                    'no_telp',
+                    'photo'
+                ],
+                properties: [
+                    new OA\Property(
+                        property: 'nik',
+                        type: 'string',
+                        example: '2025000006'
+                    ),
+                    new OA\Property(
+                        property: 'nama',
+                        type: 'string',
+                        example: 'string'
+                    ),
+                    new OA\Property(
+                        property: 'jenis_kelamin',
+                        type: 'char',
+                        format: 'char',
+                        example: 'L'
+                    ),
+                    new OA\Property(
+                        property: 'tempat_lahir',
+                        type: 'string',
+                        example: 'string'
+                    ),
+                    new OA\Property(
+                        property: 'tanggal_lahir',
+                        type: 'datetime',
+                        example: '2026-09-30'
+                    ),
+                    new OA\Property(
+                        property: 'status',
+                        type: 'string',
+                        example: 'Kawin'
+                    ),
+                    new OA\Property(
+                        property: 'alamat',
+                        type: 'string',
+                        example: 'string'
+                    ),
+                    new OA\Property(
+                        property: 'email',
+                        type: 'string',
+                        example: 'jhon.doe@example.com'
+                    ),
+                    new OA\Property(
+                        property: 'no_telp',
+                        type: 'string',
+                        example: '0812345678'
+                    ),
+                    new OA\Property(
+                        property: 'photo',
+                        type: 'string',
+                        example: '2026000006.jpg'
+                    )
+
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(
+                response: 201,
+                description: 'Karyawan berhasil dibuat'
+            )
+        ]
+    )]
+    public function store(Request $request): JsonResponse
+    {
+        $karyawan = Karyawan::create([
+            'nik' => $request->nik,
+            'nama' => $request->nama,
+            'jenis_kelamin' => $request->jenis_kelamin,
+            'tempat_lahir' => $request->tempat_lahir,
+            'tanggal_lahir' => $request->tanggal_lahir,
+            'status' => $request->status,
+            'alamat' => $request->alamat,
+            'email' => $request->email,
+            'no_telp' => $request->no_telp,
+            'photo' => $request->photo
+        ]);
+        return response()->json($karyawan, 201);
+    }
+
+    #[OA\Get(
+        path: '/api/karyawans/{id}',
+        summary: 'Menampilkan Karyawan berdasarkan ID',
+        tags: ['Karyawans'],
+        parameters: [
+            new OA\Parameter(
+                name: 'id',
+                description: 'ID karyawan',
+                in: 'path',
+                required: true,
+                schema: new OA\Schema(type: 'integer'),
+                example: 3
+            )
+        ],
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: 'Karyawan ditemukan'
+            ),
+            new OA\Response(
+                response: 404,
+                description: 'Karyawan tidak ditemukan'
+            )
+        ]
+    )]
+    public function show(string $id): JsonResponse
+    {
+        $karyawan = Karyawan::findOrFail($id);
+        return response()->json($karyawan);
+    }
+
+    #[OA\Put(
+        path: '/api/karyawans/{id}',
+        summary: 'Mengubah data karyawan',
+        tags: ['Karyawans'],
+        parameters: [
+            new OA\Parameter(
+                name: 'id',
+                description: 'ID user',
+                in: 'path',
+                required: true,
+                schema: new OA\Schema(type: 'integer'),
+                example: 3
+            )
+        ],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                properties: [
+                    new OA\Property(
+                        property: 'nik',
+                        type: 'string',
+                        example: '2025000003'
+                    ),
+                    new OA\Property(
+                        property: 'nama',
+                        type: 'string',
+                        example: 'Rita'
+                    ),
+                    new OA\Property(
+                        property: 'jenis_kelamin',
+                        type: 'char',
+                        example: 'L'
+                    ),
+                    new OA\Property(
+                        property: 'tempat_lahir',
+                        type: 'string',
+                        example: 'Jakarta'
+                    ),
+
+                    new OA\Property(
+                        property: 'tanggal_lahir',
+                        type: 'datetime',
+                        example: ''
+                    ),
+                    new OA\Property(
+                        property: 'status',
+                        type: 'string',
+                        example: 'Kawin'
+                    ),
+                    new OA\Property(
+                        property: 'alamat',
+                        type: 'string',
+                        example: 'Jakarta'
+                    ),
+                    new OA\Property(
+                        property: 'email',
+                        type: 'string',
+                        example: ''
+                    ),
+                    new OA\Property(
+                        property: 'no_telp',
+                        type: 'string',
+                        example: '0812345678'
+                    ),
+                    new OA\Property(
+                        property: 'photo',
+                        type: 'string',
+                        example: ''
+                    )
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: 'Karyawan berhasil diperbarui'
+            ),
+            new OA\Response(
+                response: 404,
+                description: 'Karyawan tidak ditemukan'
+            )
+        ]
+    )]
+
+    public function update(Request $request, string $id): JsonResponse
+    {
+
+        $karyawan = Karyawan::findOrFail($id);
+
+        $data = $request->only([
+            'nama',
+            'jenis_kelamin',
+            'tempat_lahir',
+            'tanggal_lahir',
+            'status',
+            'alamat',
+            'email',
+            'no_telp',
+            'photo',
+        ]);
+        $karyawan->update($data);
+        return response()->json($karyawan);
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
+    }
+}
