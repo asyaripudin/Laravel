@@ -32,12 +32,12 @@
                                 "properties": {
                                     "nik": {
                                         "type": "string",
-                                        "example": "2025000002"
+                                        "example": "2025000001"
                                     },
                                     "password": {
                                         "type": "string",
                                         "format": "password",
-                                        "example": "12345678"
+                                        "example": "admin123"
                                     }
                                 },
                                 "type": "object"

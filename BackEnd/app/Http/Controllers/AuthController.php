@@ -25,13 +25,13 @@ class AuthController extends Controller
                     new OA\Property(
                         property: 'nik',
                         type: 'string',
-                        example: '2025000002'
+                        example: '2025000001'
                     ),
                     new OA\Property(
                         property: 'password',
                         type: 'string',
                         format: 'password',
-                        example: '12345678'
+                        example: 'admin123'
                     )
                 ]
             )
@@ -112,8 +112,8 @@ class AuthController extends Controller
                 60,
                 '/',
                 null,
-                false,
-                true,
+                true, //default false =>secure
+                true, //http only
                 false,
                 'Lax'
             ))
@@ -123,8 +123,8 @@ class AuthController extends Controller
                 60,
                 '/',
                 null,
-                false,
-                false,
+                true,//secure
+                true,//http only
                 false,
                 'Lax'
             ))
@@ -134,8 +134,8 @@ class AuthController extends Controller
                 60,
                 '/',
                 null,
-                false,
-                false,
+                true,//secure
+                true,//http only
                 false,
                 'Lax'
             ))
@@ -145,8 +145,8 @@ class AuthController extends Controller
                 60,
                 '/',
                 null,
-                false,
-                false,
+                true,//secure
+                true,//http only
                 false,
                 'Lax'
             ));
