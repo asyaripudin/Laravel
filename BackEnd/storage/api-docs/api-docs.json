@@ -83,6 +83,54 @@
                 }
             }
         },
+        "/api/database-info": {
+            "get": {
+                "tags": [
+                    "Database"
+                ],
+                "summary": "Menampilkan sumber database API",
+                "description": "Menampilkan koneksi, database, host, port, dan server database yang sedang digunakan.",
+                "operationId": "e297c78a29ef8f7a7d20e83aab12596e",
+                "responses": {
+                    "200": {
+                        "description": "Informasi database berhasil diperoleh",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "connection": {
+                                            "type": "string",
+                                            "example": "mysql"
+                                        },
+                                        "database": {
+                                            "type": "string",
+                                            "example": "webappdb"
+                                        },
+                                        "host": {
+                                            "type": "string",
+                                            "example": "gateway01.ap-northeast-1.prod.aws.tidbcloud.com"
+                                        },
+                                        "port": {
+                                            "type": "string",
+                                            "example": "4000"
+                                        },
+                                        "server": {
+                                            "type": "string",
+                                            "example": "TiDB Cloud"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/karyawans": {
             "get": {
                 "tags": [
@@ -272,6 +320,16 @@
                                     "photo": {
                                         "type": "string",
                                         "example": ""
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "example": "password baru"
+                                    },
+                                    "confirm_password": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "example": "password baru"
                                     }
                                 },
                                 "type": "object"
@@ -482,6 +540,10 @@
         {
             "name": "Authentication",
             "description": "Authentication"
+        },
+        {
+            "name": "Database",
+            "description": "Database"
         },
         {
             "name": "Karyawans",

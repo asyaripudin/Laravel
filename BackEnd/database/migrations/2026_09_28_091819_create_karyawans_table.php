@@ -21,7 +21,7 @@ return new class extends Migration
             $table->string('nama')->nullable();
             $table->string('jenis_kelamin')->nullable();
             $table->string('tempat_lahir')->nullable();
-            $table->datetimes('tanggal_lahir')->nullable(false)->change();
+            $table->datetime('tanggal_lahir')->nullable();
             $table->string('status')->nullable();
             $table->text('alamat')->nullable();
             $table->string('email')->nullable();
