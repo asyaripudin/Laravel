@@ -245,6 +245,18 @@ class KaryawanController extends Controller
                         property: 'photo',
                         type: 'string',
                         example: ''
+                    ),
+                    new OA\Property(
+                        property: 'password',
+                        type: 'string',
+                        format: 'password',
+                        example: 'password baru'
+                    ),
+                    new OA\Property(
+                        property: 'confirm_password',
+                        type: 'string',
+                        format: 'password',
+                        example: 'password baru'
                     )
                 ]
             )
@@ -276,20 +288,24 @@ class KaryawanController extends Controller
             'email',
             'no_telp',
             'photo',
+            'password'
         ]);
 
-        DB::transaction(function () use ($request, $karyawan, $data) {
+        DB::transaction(function () use ($karyawan, $data) {
 
+            // Pisahkan password dari data tabel karyawans
+            $password = $data['password'] ?? null;
+            unset($data['password']);
             // Update data karyawan
             $karyawan->update($data);
 
             // Jika password dikirim, update password di tabel users
-            if ($request->filled('password')) {
+            if ($password !== null) {
 
                 $user = User::where('nik', $karyawan->nik)->firstOrFail();
 
                 $user->update([
-                    'password' => Hash::make($request->password),
+                    'password' => Hash::make($password),
                 ]);
             }
         });
