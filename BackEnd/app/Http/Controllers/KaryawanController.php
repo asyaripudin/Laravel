@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\{JsonResponse, Request};
-use Illuminate\Support\Facades\{Auth, Log};
+use Illuminate\Support\Facades\{Auth, DB, Hash, Log};
 
-use App\Models\Karyawan;
+use App\Models\{Karyawan, User};
 use OpenApi\Attributes as OA;
 
 class KaryawanController extends Controller
@@ -277,8 +277,29 @@ class KaryawanController extends Controller
             'no_telp',
             'photo',
         ]);
-        $karyawan->update($data);
-        return response()->json($karyawan);
+
+        DB::transaction(function () use ($request, $karyawan, $data) {
+
+            // Update data karyawan
+            $karyawan->update($data);
+
+            // Jika password dikirim, update password di tabel users
+            if ($request->filled('password')) {
+
+                $user = User::where('nik', $karyawan->nik)->firstOrFail();
+
+                $user->update([
+                    'password' => Hash::make($request->password),
+                ]);
+            }
+        });
+
+        return response()->json([
+            'message' => 'Data karyawan berhasil diupdate',
+            'data' => $karyawan->fresh(),
+        ]);
+
+        //return response()->json($karyawan);
     }
 
     /**
