@@ -105,6 +105,7 @@ class AuthController extends Controller
                 'username' => $user->username,
                 'role' => $user->role,
             ],
+            'token' => $token,
         ])
             ->withCookie(cookie(
                 'token',
