@@ -10,6 +10,11 @@ Route::apiResource('users', UserController::class);
 Route::patch('users/{nik}/deactivate', [UserController::class, 'delete']);
 //Route::apiResource('karyawans', KaryawanController::class);
 Route::middleware('jwt.auth')->group(function () {
+    Route::apiResource('users', UserController::class);
+    Route::patch(
+        'users/{nik}/deactivate',
+        [UserController::class, 'delete']
+    );
     Route::apiResource('karyawans', KaryawanController::class);
 });
 Route::post('/login', [AuthController::class, 'login']);
