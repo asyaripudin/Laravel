@@ -10,8 +10,10 @@ use OpenApi\Attributes as OA;
     description: 'API WebApp Laravel'
 )]
 #[OA\Server(
-    url: 'http://127.0.0.1:8001',
-    description: 'Local Development Server'
+     url: 'https://api-laravel-ten.vercel.app',
+     description: 'Production Server'
+    //url: 'http://127.0.0.1:8001',
+    //description: 'Local Development Server'
 )]
 #[OA\SecurityScheme(
     securityScheme: 'bearerAuth',
