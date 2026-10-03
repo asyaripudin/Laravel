@@ -29,6 +29,7 @@ class KaryawanController extends Controller
             $query->where('is_active', true);
         })->get();
 
+        /*
         $user = Auth::user();
         $role = $user->role;
         $username = $user->username;
@@ -41,6 +42,10 @@ class KaryawanController extends Controller
         return response()->json([
             'role' => $role,
             'username' => $username,
+            'data' => $karyawans
+        ]);
+        */
+        return response()->json([
             'data' => $karyawans
         ]);
     }
@@ -315,5 +320,4 @@ class KaryawanController extends Controller
             'data' => $karyawan->fresh(),
         ]);
     }
-
 }
