@@ -32,9 +32,8 @@ Route::middleware('jwt.auth')->group(function () {
         '/users/{nik}/deactivate',
         [UserController::class, 'delete']
     );
-
-    Route::get('/karyawans/list', [KaryawanController::class, 'index']);
     Route::post('/karyawans/add', [KaryawanController::class, 'store']);
     Route::get('/karyawans/{id}', [KaryawanController::class, 'show']);
     Route::put('/karyawans/update/{id}', [KaryawanController::class, 'update']);
 });
+ Route::get('/karyawans/list', [KaryawanController::class, 'index']);
