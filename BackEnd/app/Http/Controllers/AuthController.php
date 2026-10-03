@@ -116,7 +116,7 @@ class AuthController extends Controller
                 true, //default false =>secure
                 true, //http only
                 false,
-                'Lax'
+                'None'
             ))
             ->withCookie(cookie(
                 'nik',
