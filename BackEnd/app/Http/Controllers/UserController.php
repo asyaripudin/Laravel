@@ -230,6 +230,9 @@ class UserController extends Controller
         path: '/api/users/nik',
         summary: 'Menampilkan NIK berikutnya dari daftar user',
         tags: ['Users'],
+        security: [
+            ['bearerAuth' => []]
+        ],
         responses: [
             new OA\Response(
                 response: 200,
