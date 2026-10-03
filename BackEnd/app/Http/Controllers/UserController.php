@@ -14,6 +14,7 @@ class UserController extends Controller
         path: '/api/users',
         summary: 'Menampilkan daftar user aktif',
         tags: ['Users'],
+        security: [['bearerAuth' => []]],
         responses: [
             new OA\Response(
                 response: 200,
@@ -34,6 +35,7 @@ class UserController extends Controller
         path: '/api/users',
         summary: 'Membuat user baru',
         tags: ['Users'],
+        security: [['bearerAuth' => []]],
         requestBody: new OA\RequestBody(
             required: true,
             content: new OA\JsonContent(
@@ -93,6 +95,7 @@ class UserController extends Controller
         path: '/api/users/{id}',
         summary: 'Menampilkan user berdasarkan ID',
         tags: ['Users'],
+        security: [['bearerAuth' => []]],
         parameters: [
             new OA\Parameter(
                 name: 'id',
@@ -126,6 +129,7 @@ class UserController extends Controller
         path: '/api/users/{id}',
         summary: 'Mengubah data user',
         tags: ['Users'],
+        security: [['bearerAuth' => []]],
         parameters: [
             new OA\Parameter(
                 name: 'id',
@@ -194,6 +198,7 @@ class UserController extends Controller
         summary: 'Menonaktifkan user',
         description: 'Mengubah status user menjadi tidak aktif berdasarkan NIK.',
         tags: ['Users'],
+        security: [['bearerAuth' => []]],
         parameters: [
             new OA\Parameter(
                 name: 'nik',
@@ -230,9 +235,6 @@ class UserController extends Controller
         path: '/api/users/nik',
         summary: 'Menampilkan NIK berikutnya dari daftar user',
         tags: ['Users'],
-        security: [
-            ['bearerAuth' => []]
-        ],
         responses: [
             new OA\Response(
                 response: 200,
