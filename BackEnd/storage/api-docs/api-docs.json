@@ -537,7 +537,12 @@
                     "200": {
                         "description": "NIK berikutnya"
                     }
-                }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
             }
         }
     },
