@@ -13,6 +13,7 @@ Route::get('/database-info', [DatabaseInfoController::class, 'index']);
 Route::get('/users/get-nik', [UserController::class, 'GetNik']);
 
 Route::post('/login', [AuthController::class, 'login']);
+Route::get('/karyawans/list', [KaryawanController::class, 'index']);
 
 // =========================
 // JWT PROTECTED
@@ -36,4 +37,4 @@ Route::middleware('jwt.auth')->group(function () {
     Route::get('/karyawans/{id}', [KaryawanController::class, 'show']);
     Route::put('/karyawans/update/{id}', [KaryawanController::class, 'update']);
 });
- Route::get('/karyawans/list', [KaryawanController::class, 'index']);
+
