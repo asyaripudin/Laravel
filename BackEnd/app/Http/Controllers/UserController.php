@@ -225,6 +225,30 @@ class UserController extends Controller
 
         return response()->json($user);
     }
+
+    #[OA\Get(
+        path: '/api/users/nik',
+        summary: 'Menampilkan NIK berikutnya dari daftar user',
+        tags: ['Users'],
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: 'NIK berikutnya'
+            )
+        ]
+    )]
+    public function GetNik(): JsonResponse
+    {
+        $user = User::orderBy('nik', 'desc')->first();
+
+        if (!$user) {
+            return response()->json('2025000001');
+        }
+
+        $nextNik = (int) $user->nik + 1;
+
+        return response()->json((string) $nextNik);
+    }
     /**
      * Remove the specified resource from storage.
      */

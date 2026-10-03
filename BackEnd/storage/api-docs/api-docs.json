@@ -525,6 +525,20 @@
                     }
                 }
             }
+        },
+        "/api/users/nik": {
+            "get": {
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Menampilkan NIK berikutnya dari daftar user",
+                "operationId": "07a08f8bdc2527c0f64217d54d95a4ec",
+                "responses": {
+                    "200": {
+                        "description": "NIK berikutnya"
+                    }
+                }
+            }
         }
     },
     "components": {
