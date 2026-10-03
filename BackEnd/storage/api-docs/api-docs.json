@@ -131,13 +131,13 @@
                 }
             }
         },
-        "/api/karyawans": {
+        "/api/karyawans/list": {
             "get": {
                 "tags": [
                     "Karyawans"
                 ],
-                "summary": "Menampilkan daftar user aktif",
-                "operationId": "02303447be35b4337c50b68eaac34803",
+                "summary": "Menampilkan daftar karyawan aktif",
+                "operationId": "f194c756b980db4ee310173f5add2ec3",
                 "responses": {
                     "200": {
                         "description": "Daftar karyawan"
@@ -148,13 +148,15 @@
                         "bearerAuth": []
                     }
                 ]
-            },
+            }
+        },
+        "/api/karyawans/add": {
             "post": {
                 "tags": [
                     "Karyawans"
                 ],
                 "summary": "Membuat karyawan baru",
-                "operationId": "4d7b62cfde9740e34649a295e4ae486f",
+                "operationId": "28cacae779d7e2c7c8b8ad438b724761",
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -182,8 +184,7 @@
                                         "example": "string"
                                     },
                                     "jenis_kelamin": {
-                                        "type": "char",
-                                        "format": "char",
+                                        "type": "string",
                                         "example": "L"
                                     },
                                     "tempat_lahir": {
@@ -225,7 +226,12 @@
                     "201": {
                         "description": "Karyawan berhasil dibuat"
                     }
-                }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
             }
         },
         "/api/karyawans/{id}": {
@@ -254,19 +260,26 @@
                     "404": {
                         "description": "Karyawan tidak ditemukan"
                     }
-                }
-            },
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/karyawans/update/{id}": {
             "put": {
                 "tags": [
                     "Karyawans"
                 ],
                 "summary": "Mengubah data karyawan",
-                "operationId": "6889215a9bdb0befd474b01bfc7a9c15",
+                "operationId": "e2f25c582706aa90ee59bdd2ee4cc600",
                 "parameters": [
                     {
                         "name": "id",
                         "in": "path",
-                        "description": "ID user",
+                        "description": "ID karyawan",
                         "required": true,
                         "schema": {
                             "type": "integer"
@@ -289,7 +302,7 @@
                                         "example": "Rita"
                                     },
                                     "jenis_kelamin": {
-                                        "type": "char",
+                                        "type": "string",
                                         "example": "L"
                                     },
                                     "tempat_lahir": {
@@ -344,16 +357,21 @@
                     "404": {
                         "description": "Karyawan tidak ditemukan"
                     }
-                }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
             }
         },
-        "/api/users": {
+        "/api/users/list": {
             "get": {
                 "tags": [
                     "Users"
                 ],
                 "summary": "Menampilkan daftar user aktif",
-                "operationId": "c457726701591d1183b53aa71fc13441",
+                "operationId": "95fe90deb322e1e219b901a9330a0129",
                 "responses": {
                     "200": {
                         "description": "Daftar user aktif"
@@ -364,13 +382,15 @@
                         "bearerAuth": []
                     }
                 ]
-            },
+            }
+        },
+        "/api/users/add": {
             "post": {
                 "tags": [
                     "Users"
                 ],
                 "summary": "Membuat user baru",
-                "operationId": "592819a0265360b2014512d6dbfaf0e7",
+                "operationId": "e50eac43552f74a9661a974f22131f3c",
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -422,13 +442,13 @@
                 ]
             }
         },
-        "/api/users/{id}": {
+        "/api/users/get/{id}": {
             "get": {
                 "tags": [
                     "Users"
                 ],
                 "summary": "Menampilkan user berdasarkan ID",
-                "operationId": "36a33ff774d5cba33c039dec2c3e0287",
+                "operationId": "b2effd525559a3a158db5e76737fa552",
                 "parameters": [
                     {
                         "name": "id",
@@ -454,13 +474,15 @@
                         "bearerAuth": []
                     }
                 ]
-            },
+            }
+        },
+        "/api/users/update/{id}": {
             "put": {
                 "tags": [
                     "Users"
                 ],
                 "summary": "Mengubah data user",
-                "operationId": "b9091397c8b25f12c6adb74be6ce3a5a",
+                "operationId": "97d6cee3e6d901306b2a691941b07ef0",
                 "parameters": [
                     {
                         "name": "id",
@@ -551,13 +573,13 @@
                 ]
             }
         },
-        "/api/users/nik": {
+        "/api/users/get-nik": {
             "get": {
                 "tags": [
                     "Users"
                 ],
                 "summary": "Menampilkan NIK berikutnya dari daftar user",
-                "operationId": "07a08f8bdc2527c0f64217d54d95a4ec",
+                "operationId": "972be24b153e736a4739d8f9f4c71b85",
                 "responses": {
                     "200": {
                         "description": "NIK berikutnya"

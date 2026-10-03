@@ -12,8 +12,8 @@ class KaryawanController extends Controller
 {
 
     #[OA\Get(
-        path: '/api/karyawans',
-        summary: 'Menampilkan daftar user aktif',
+        path: '/api/karyawans/list',
+        summary: 'Menampilkan daftar karyawan aktif',
         tags: ['Karyawans'],
         security: [['bearerAuth' => []]],
         responses: [
@@ -43,14 +43,13 @@ class KaryawanController extends Controller
             'username' => $username,
             'data' => $karyawans
         ]);
-
-        return response()->json($karyawans);
     }
 
     #[OA\Post(
-        path: '/api/karyawans',
+        path: '/api/karyawans/add',
         summary: 'Membuat karyawan baru',
         tags: ['Karyawans'],
+        security: [['bearerAuth' => []]],
         requestBody: new OA\RequestBody(
             required: true,
             content: new OA\JsonContent(
@@ -79,8 +78,7 @@ class KaryawanController extends Controller
                     ),
                     new OA\Property(
                         property: 'jenis_kelamin',
-                        type: 'char',
-                        format: 'char',
+                        type: 'string',
                         example: 'L'
                     ),
                     new OA\Property(
@@ -150,6 +148,7 @@ class KaryawanController extends Controller
         path: '/api/karyawans/{id}',
         summary: 'Menampilkan Karyawan berdasarkan ID',
         tags: ['Karyawans'],
+        security: [['bearerAuth' => []]],
         parameters: [
             new OA\Parameter(
                 name: 'id',
@@ -178,13 +177,14 @@ class KaryawanController extends Controller
     }
 
     #[OA\Put(
-        path: '/api/karyawans/{id}',
+        path: '/api/karyawans/update/{id}',
         summary: 'Mengubah data karyawan',
         tags: ['Karyawans'],
+        security: [['bearerAuth' => []]],
         parameters: [
             new OA\Parameter(
                 name: 'id',
-                description: 'ID user',
+                description: 'ID karyawan',
                 in: 'path',
                 required: true,
                 schema: new OA\Schema(type: 'integer'),
@@ -207,7 +207,7 @@ class KaryawanController extends Controller
                     ),
                     new OA\Property(
                         property: 'jenis_kelamin',
-                        type: 'char',
+                        type: 'string',
                         example: 'L'
                     ),
                     new OA\Property(
@@ -314,15 +314,6 @@ class KaryawanController extends Controller
             'message' => 'Data karyawan berhasil diupdate',
             'data' => $karyawan->fresh(),
         ]);
-
-        //return response()->json($karyawan);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
-    }
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\{JsonResponse, Request};
+use Illuminate\Support\Facades\Hash;
 
 use App\Models\User;
 use OpenApi\Attributes as OA;
@@ -11,7 +12,7 @@ class UserController extends Controller
 {
 
     #[OA\Get(
-        path: '/api/users',
+        path: '/api/users/list',
         summary: 'Menampilkan daftar user aktif',
         tags: ['Users'],
         security: [['bearerAuth' => []]],
@@ -32,7 +33,7 @@ class UserController extends Controller
     }
 
     #[OA\Post(
-        path: '/api/users',
+        path: '/api/users/add',
         summary: 'Membuat user baru',
         tags: ['Users'],
         security: [['bearerAuth' => []]],
@@ -83,7 +84,7 @@ class UserController extends Controller
         $user = User::create([
             'nik' => $request->nik,
             'username' => $request->username,
-            'password' => $request->password,
+            'password' => Hash::make($request->password),
             'role' => $request->role,
             'is_active' => $request->is_active ?? true,
         ]);
@@ -92,7 +93,7 @@ class UserController extends Controller
     }
 
     #[OA\Get(
-        path: '/api/users/{id}',
+        path: '/api/users/get/{id}',
         summary: 'Menampilkan user berdasarkan ID',
         tags: ['Users'],
         security: [['bearerAuth' => []]],
@@ -126,7 +127,7 @@ class UserController extends Controller
     }
 
     #[OA\Put(
-        path: '/api/users/{id}',
+        path: '/api/users/update/{id}',
         summary: 'Mengubah data user',
         tags: ['Users'],
         security: [['bearerAuth' => []]],
@@ -187,6 +188,7 @@ class UserController extends Controller
             'nik' => $request->nik,
             'username' => $request->username,
             'role' => $request->role,
+            'password' => Hash::make($request->password),
             'is_active' => $request->is_active,
         ]);
 
@@ -232,7 +234,7 @@ class UserController extends Controller
     }
 
     #[OA\Get(
-        path: '/api/users/nik',
+        path: '/api/users/get-nik',
         summary: 'Menampilkan NIK berikutnya dari daftar user',
         tags: ['Users'],
         responses: [
