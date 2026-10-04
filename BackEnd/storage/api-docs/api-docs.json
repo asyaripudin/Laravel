@@ -442,13 +442,13 @@
                 ]
             }
         },
-        "/api/users/get/{id}": {
+        "/api/users/{id}": {
             "get": {
                 "tags": [
                     "Users"
                 ],
                 "summary": "Menampilkan user berdasarkan ID",
-                "operationId": "b2effd525559a3a158db5e76737fa552",
+                "operationId": "36a33ff774d5cba33c039dec2c3e0287",
                 "parameters": [
                     {
                         "name": "id",
