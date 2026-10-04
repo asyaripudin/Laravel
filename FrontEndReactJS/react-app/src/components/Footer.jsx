@@ -4,7 +4,7 @@ function Footer() {
   return (
     <footer>
       <div className="px-6 mt-10 md:px-16 lg:px-24 xl:px-32 bg-black text-center text-white py-8">
-        <h1>Footer</h1>
+        <h1>React App</h1>
         <p>&copy; 2023 My App. All rights reserved.</p>
       </div>
     </footer>

@@ -1,0 +1,236 @@
+import React, { useEffect, useState } from "react";
+import customFetch from "../Config/db.js";
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router";
+import { FaPlus, FaEye, FaEdit, FaTrash } from "react-icons/fa";
+
+const EmployeeList = () => {
+  const [employees, setEmployees] = useState([]);
+  const [nik, setNik] = useState("");
+  const [nama, setNama] = useState("");
+  const [jenisKelamin, setJenisKelamin] = useState("");
+  const [tempatLahir, setTempatLahir] = useState("");
+  const [tanggalLahir, setTanggalLahir] = useState("");
+  const [status, setStatus] = useState("");
+  const [alamat, setAlamat] = useState("");
+  const [email, setEmail] = useState("");
+  const [telepon, setTelepon] = useState("");
+  const [isUpdate, setIsUpdate] = useState(false);
+  const [isFormFilled, setIsFormFilled] = useState(false);
+  const [id, setId] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+  const totalPages = Math.ceil(employees.length / pageSize);
+
+  const startIndex = (currentPage - 1) * pageSize;
+  const endIndex = startIndex + pageSize;
+
+  const currentEmployees = employees.slice(startIndex, endIndex);
+
+  const checkFormFilled = (value) => {
+    setIsFormFilled(value.trim().length > 0);
+  };
+  /*List*/
+  const fetchDataEmployee = async () => {
+    try {
+      const response = await customFetch.get("/karyawans/list");
+      console.log("STATUS:", response.status);
+      console.log("DATA:", response.data);
+      console.log("IS ARRAY:", Array.isArray(response.data));
+      setEmployees(response.data.data);
+      console.log(response);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  /*Add & Edit*/
+  const clearInput = () => {
+    setNik("");
+    setNama("");
+    setJenisKelamin("");
+    setTempatLahir("");
+    setTanggalLahir("");
+    setStatus("");
+    setAlamat("");
+    setEmail("");
+    setTelepon("");
+    setId("");
+    setIsUpdate(false);
+    setIsFormFilled(false);
+  };
+  /*Add/Edit*/
+  const handleInputChange = (setter) => (e) => {
+    setter(e.target.value);
+    setIsUpdate(false);
+    setIsFormFilled(true);
+  };
+  /*Edit*/
+  const navigate = useNavigate();
+  const handleAdd = () => {
+    navigate(`/employee/add`);
+  };
+  const handleDetail = (id) => {
+    navigate(`/employee/${id}`);
+  };
+  /*Edit/Add*/
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      if (isUpdate) {
+        //update
+        const response = await customFetch.put(`/karyawans/update/${id}`, {
+          nik: nik,
+          nama: nama,
+          jenisKelamin: jenisKelamin,
+          tempatLahir: tempatLahir,
+          tanggalLahir: tanggalLahir,
+          status: status,
+          alamat: alamat,
+          email: email,
+          telepon: telepon,
+        });
+        toast.success("Berhasil update data");
+        fetchDataEmployee();
+      } else {
+        //tambah
+        const response = await customFetch.post("/karyawans/add", {
+          nik: nik,
+          nama: nama,
+          jenisKelamin: jenisKelamin,
+          tempatLahir: tempatLahir,
+          tanggalLahir: tanggalLahir,
+          status: status,
+          alamat: alamat,
+          email: email,
+          telepon: telepon,
+        });
+        toast.success("Berhasil tambah data");
+        clearInput();
+        fetchDataEmployee();
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  /*Delete*/
+  const handleDelete = async (paramsId) => {
+    try {
+      const confirm = window.confirm("Yakin akan menghapus data ini?");
+      if (confirm) {
+        const response = await customFetch.delete(`/karyawans/${paramsId}`, {});
+        toast.success("Data berhasil dihapus");
+        fetchDataEmployee();
+      }
+      return;
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  /*List*/
+  useEffect(() => {
+    fetchDataEmployee();
+    toast.success("Data employee berhasil diambil!");
+  }, []);
+  return (
+    <div className="w-full px-6 min-h-screen flex flex-col justify-cente">
+      <h4 className="text-center mt-5 mb-10 text-black text-2xl md:text-2xl lg:text-[32px] leading-none font-bold">
+        Daftar Karyawan
+      </h4>
+      <div className="w-full max-w-none overflow-x-auto lg:overflow-x-visible mt-5 px-3 rounded-xl shadow-xl">
+        <button
+          onClick={() => handleAdd()}
+          className="bg-blue-500 hover:bg-blue-600/50 ml-0 mb-3 flex items-center justify-center gap-2 text-white font-bold h-12 w-25 rounded active:scale-95"
+        >
+          <FaPlus />
+          Tambah
+        </button>
+        <table className="min-w-max w-full">
+          <thead className="bg-blue-500 text-white">
+            <tr>
+              <td className="px-4 py-3 text-left text-xs font-bold">No</td>
+              <td className="px-4 py-3 text-left text-xs font-bold">NIK</td>
+              <td className="px-4 py-3 text-left text-xs font-bold">Nama</td>
+              <td className="px-4 py-3 text-left text-xs font-bold">Gender</td>
+              <td className="px-4 py-3 text-left text-xs font-bold">
+                Tempat Lahir
+              </td>
+              <td className="px-4 py-3 text-left text-xs font-bold">
+                Tanggal Lahir
+              </td>
+              <td className="px-4 py-3 text-left text-xs font-bold">Status</td>
+              <td className="px-4 py-3 text-left text-xs font-bold">Alamat</td>
+              <td className="px-4 py-3 text-left text-xs font-bold">Email</td>
+              <td className="px-4 py-3 text-left text-xs font-bold">Telepon</td>
+              <td className="px-4 py-3 text-center text-xs font-bold">
+                Action
+              </td>
+            </tr>
+          </thead>
+          <tbody>
+            {currentEmployees.map((item, index) => (
+              <tr key={item.id}>
+                <td className="px-4 py-3 text-center text-xs">
+                  {startIndex + index + 1}
+                </td>
+                <td className="px-4 py-3 text-left text-xs">{item.nik}</td>
+                <td className="px-4 py-3 text-left text-xs">{item.nama}</td>
+                <td className="px-4 py-3 text-center text-xs">
+                  {item.jenis_kelamin}
+                </td>
+                <td className="px-4 py-3 text-left text-xs">
+                  {item.tempat_lahir}
+                </td>
+                <td className="px-4 py-3 text-left text-xs">
+                  {item.tanggal_lahir.substring(0, 10)}
+                </td>
+                <td className="px-4 py-3 text-left text-xs">{item.status}</td>
+                <td className="px-4 py-3 text-left text-xs">{item.alamat}</td>
+                <td className="px-4 py-3 text-left text-xs">{item.email}</td>
+                <td className="px-4 py-3 text-left text-xs">{item.no_telp}</td>
+                <td className="px-4 py-3 text-center justify-center">
+                  <div className="flex gap-x-2 justify-center">
+                    <button
+                      onClick={() => handleDetail(item.id)}
+                      className="bg-blue-500 hover:bg-blue-600/50 py-2 px-2 shadow text-white rounded-lg cursor-pointer"
+                    >
+                      <FaEye size={12} />
+                    </button>
+                    <button
+                      onClick={() => handleDelete(item.id)}
+                      className="bg-red-500 hover:bg-red-600/50 py-2 px-2 shadow text-white rounded-lg cursor-pointer"
+                    >
+                      <FaTrash size={12} />
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div className="flex justify-end items-center gap-2 mt-4 mb-5">
+          <button
+            onClick={() => setCurrentPage(currentPage - 1)}
+            disabled={currentPage === 1}
+            className="px-3 py-1 text-sm bg-gray-200 rounded disabled:opacity-50"
+          >
+            Previous
+          </button>
+
+          <span className="text-sm px-2">
+            Page {currentPage} of {totalPages}
+          </span>
+
+          <button
+            onClick={() => setCurrentPage(currentPage + 1)}
+            disabled={currentPage === totalPages}
+            className="px-3 py-1 text-sm bg-gray-200 rounded disabled:opacity-50"
+          >
+            Next
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default EmployeeList;

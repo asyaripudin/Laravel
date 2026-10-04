@@ -5,6 +5,7 @@ console.log("API BASE URL:", api);
 
 const customFetch = axios.create({
   baseURL: api,
+  withCredentials: true,
 });
 
 export default customFetch
