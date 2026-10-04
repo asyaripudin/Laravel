@@ -11,7 +11,7 @@ const Navbar = () => {
       <div className="hidden md:flex items-center gap-2 shrink-0">
         <a href="#" aria-label="ReactApp Logo">
           <img
-            src="/Logo/logo.jpg"
+            src="/Logo/logo.png"
             alt="logo"
             className="logo object-contain"
           />
