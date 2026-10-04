@@ -93,7 +93,7 @@ class UserController extends Controller
     }
 
     #[OA\Get(
-        path: '/api/users/get/{id}',
+        path: '/api/users/{id}',
         summary: 'Menampilkan user berdasarkan ID',
         tags: ['Users'],
         security: [['bearerAuth' => []]],
