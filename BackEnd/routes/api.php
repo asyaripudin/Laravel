@@ -13,19 +13,24 @@ Route::get('/database-info', [DatabaseInfoController::class, 'index']);
 Route::get('/users/get-nik', [UserController::class, 'GetNik']);
 
 Route::post('/login', [AuthController::class, 'login']);
-//testing crud
+
+
+// =========================
+// CRUD TESTING - TANPA JWT
+// =========================
+
+// Karyawan
 Route::get('/karyawans/list', [KaryawanController::class, 'index']);
- Route::post('/users/add', [UserController::class, 'store']);
- Route::get('/users/{id}', [UserController::class, 'show']);
- Route::put('/users/update/{id}', [UserController::class, 'update']);
- Route::patch(
-     '/users/{nik}/deactivate',
-     [UserController::class, 'delete']
- );
- Route::post('/karyawans/add', [KaryawanController::class, 'store']);
- Route::get('/karyawans/{id}', [KaryawanController::class, 'show']);
- Route::put('/karyawans/update/{id}', [KaryawanController::class, 'update']);
- Route::get('/users/list', [UserController::class, 'index']);
+Route::post('/karyawans/add', [KaryawanController::class, 'store']);
+Route::get('/karyawans/{id}', [KaryawanController::class, 'show']);
+Route::put('/karyawans/update/{id}', [KaryawanController::class, 'update']);
+
+// User
+Route::get('/users/list', [UserController::class, 'index']);
+Route::post('/users/add', [UserController::class, 'store']);
+Route::get('/users/{id}', [UserController::class, 'show']);
+Route::put('/users/update/{id}', [UserController::class, 'update']);
+Route::patch('/users/{nik}/deactivate', [UserController::class, 'delete']);
 
 
 // =========================
@@ -34,18 +39,7 @@ Route::get('/karyawans/list', [KaryawanController::class, 'index']);
 
 Route::middleware('jwt.auth')->group(function () {
 
+    // Nanti endpoint yang membutuhkan login
+    // diletakkan di sini.
+
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
