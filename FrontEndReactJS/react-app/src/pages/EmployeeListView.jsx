@@ -1,9 +1,9 @@
 import React from 'react'
-import EmployeeList from '../components/EmployeeList';
+import List from '../components/List';
 
 const EmployeeListView = () => {
   return (
-    <EmployeeList />
+    <List />
   )
 }
 

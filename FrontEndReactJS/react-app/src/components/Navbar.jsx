@@ -66,11 +66,19 @@ const Navbar = () => {
         </Link>
         <Link
           className="text-sm text-neutral-800 whitespace-nowrap"
-          to="/karyawan-list"
+          to="/karyawans-list"
           onClick={() => setMenuOpen(false)}
         >
           Data Karyawan
         </Link>
+        <Link
+          className="text-sm text-neutral-800 whitespace-nowrap"
+          to="/users-list"
+          onClick={() => setMenuOpen(false)}
+        >
+          Data User
+        </Link>
+
         {/* MOBILE LOGIN */}
         <Link
           to="/login"

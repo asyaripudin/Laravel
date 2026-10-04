@@ -4,8 +4,8 @@ import { toast } from "react-toastify";
 import { useNavigate } from "react-router";
 import { FaPlus, FaEye, FaEdit, FaTrash } from "react-icons/fa";
 
-const EmployeeList = () => {
-  const [employees, setEmployees] = useState([]);
+const List = () => {
+  const [karyawans, setKaryawans] = useState([]);
   const [nik, setNik] = useState("");
   const [nama, setNama] = useState("");
   const [jenisKelamin, setJenisKelamin] = useState("");
@@ -20,24 +20,25 @@ const EmployeeList = () => {
   const [id, setId] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
-  const totalPages = Math.ceil(employees.length / pageSize);
+  const totalPages = Math.ceil(karyawans.length / pageSize);
+  
 
   const startIndex = (currentPage - 1) * pageSize;
   const endIndex = startIndex + pageSize;
 
-  const currentEmployees = employees.slice(startIndex, endIndex);
+  const currentKaryawans = karyawans.slice(startIndex, endIndex);
 
   const checkFormFilled = (value) => {
     setIsFormFilled(value.trim().length > 0);
   };
   /*List*/
-  const fetchDataEmployee = async () => {
+  const fetchDataKaryawans = async () => {
     try {
       const response = await customFetch.get("/karyawans/list");
       console.log("STATUS:", response.status);
       console.log("DATA:", response.data);
       console.log("IS ARRAY:", Array.isArray(response.data));
-      setEmployees(response.data.data);
+      setKaryawans(response.data.data);
       console.log(response);
     } catch (error) {
       console.log(error);
@@ -67,10 +68,10 @@ const EmployeeList = () => {
   /*Edit*/
   const navigate = useNavigate();
   const handleAdd = () => {
-    navigate(`/employee/add`);
+    navigate(`/karyawans/add`);
   };
   const handleDetail = (id) => {
-    navigate(`/employee/${id}`);
+    navigate(`/karyawans/${id}`);
   };
   /*Edit/Add*/
   const handleSubmit = async (e) => {
@@ -90,7 +91,7 @@ const EmployeeList = () => {
           telepon: telepon,
         });
         toast.success("Berhasil update data");
-        fetchDataEmployee();
+        fetchDataKaryawans();
       } else {
         //tambah
         const response = await customFetch.post("/karyawans/add", {
@@ -106,7 +107,7 @@ const EmployeeList = () => {
         });
         toast.success("Berhasil tambah data");
         clearInput();
-        fetchDataEmployee();
+        fetchDataKaryawans();
       }
     } catch (error) {
       console.log(error);
@@ -119,7 +120,7 @@ const EmployeeList = () => {
       if (confirm) {
         const response = await customFetch.delete(`/karyawans/${paramsId}`, {});
         toast.success("Data berhasil dihapus");
-        fetchDataEmployee();
+        fetchDataKaryawans();
       }
       return;
     } catch (error) {
@@ -128,12 +129,12 @@ const EmployeeList = () => {
   };
   /*List*/
   useEffect(() => {
-    fetchDataEmployee();
-    toast.success("Data employee berhasil diambil!");
+    fetchDataKaryawans();
+    toast.success("Data karyawan berhasil diambil!");
   }, []);
   return (
-    <div className="w-full px-6 min-h-screen flex flex-col justify-cente">
-      <h4 className="text-center mt-5 mb-10 text-black text-2xl md:text-2xl lg:text-[32px] leading-none font-bold">
+    <div className="w-full px-6 min-h-screen flex flex-col justify-center">
+      <h4 className="text-center -mt-20 mb-10 text-black text-2xl md:text-2xl lg:text-[32px] leading-none font-bold">
         Daftar Karyawan
       </h4>
       <div className="w-full max-w-none overflow-x-auto lg:overflow-x-visible mt-5 px-3 rounded-xl shadow-xl">
@@ -167,7 +168,7 @@ const EmployeeList = () => {
             </tr>
           </thead>
           <tbody>
-            {currentEmployees.map((item, index) => (
+            {currentKaryawans.map((item, index) => (
               <tr key={item.id}>
                 <td className="px-4 py-3 text-center text-xs">
                   {startIndex + index + 1}
@@ -192,6 +193,7 @@ const EmployeeList = () => {
                     <button
                       onClick={() => handleDetail(item.id)}
                       className="bg-blue-500 hover:bg-blue-600/50 py-2 px-2 shadow text-white rounded-lg cursor-pointer"
+                      title="Detail"
                     >
                       <FaEye size={12} />
                     </button>
@@ -233,4 +235,4 @@ const EmployeeList = () => {
   );
 };
 
-export default EmployeeList;
+export default List;
