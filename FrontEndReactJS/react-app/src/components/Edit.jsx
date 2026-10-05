@@ -23,11 +23,13 @@ const Edit = () => {
       try {
         const response = await customFetch.get(`/karyawans/${id}`);
 
-        const data = response.data;
+        console.log("KARYAWAN DETAIL:", response.data);
+
+        const data = response.data.data ?? response.data;
 
         setNik(data.nik ?? "");
-        setUsername(data.username ?? "");
-        setRole(data.role ?? "");
+        setNama(data.nama ?? "");
+        setJenisKelamin(data.jenis_kelamin ?? "");
         setTempatLahir(data.tempat_lahir ?? "");
 
         // Format datetime menjadi YYYY-MM-DD
@@ -42,7 +44,11 @@ const Edit = () => {
         setEmail(data.email ?? "");
         setNoTelp(data.no_telp ?? "");
       } catch (error) {
-        console.error(error);
+        console.error(
+          "Gagal mengambil data karyawan:",
+          error.response?.data || error
+        );
+
         toast.error("Gagal mengambil data karyawan");
       }
     };
@@ -55,25 +61,37 @@ const Edit = () => {
     e.preventDefault();
 
     try {
-      await customFetch.put(`/karyawans/update/${id}`, {
-        nik,
-        nama,
-        jenis_kelamin,
-        tempat_lahir,
-        tanggal_lahir,
-        status,
-        alamat,
-        email,
-        no_telp,
-      });
+      const response = await customFetch.put(
+        `/karyawans/update/${id}`,
+        {
+          nik,
+          nama,
+          jenis_kelamin,
+          tempat_lahir,
+          tanggal_lahir,
+          status,
+          alamat,
+          email,
+          no_telp,
+        }
+      );
+
+      console.log("UPDATE KARYAWAN:", response.data);
 
       toast.success("Berhasil update data karyawan");
 
       // Kembali ke halaman Detail
       navigate(`/karyawans/${id}`);
     } catch (error) {
-      console.error(error);
-      toast.error("Gagal update data karyawan");
+      console.error(
+        "Update karyawan error:",
+        error.response?.data || error
+      );
+
+      toast.error(
+        error.response?.data?.message ||
+        "Gagal update data karyawan"
+      );
     }
   };
 
@@ -142,7 +160,9 @@ const Edit = () => {
             className="h-12 p-2 mt-2 w-full border border-gray-500/30 rounded outline-none focus:border-indigo-300"
             required
           >
-            <option value="">-- Pilih Jenis Kelamin --</option>
+            <option value="">
+              -- Pilih Jenis Kelamin --
+            </option>
             <option value="L">Laki-laki</option>
             <option value="P">Perempuan</option>
           </select>

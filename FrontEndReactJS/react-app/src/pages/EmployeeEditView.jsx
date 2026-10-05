@@ -1,5 +1,5 @@
 import React from "react";
-import Edit from "../components/UserEdit";
+import Edit from "../components/Edit";
 
 function EmployeeEdit() {
   return (

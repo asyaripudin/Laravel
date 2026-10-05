@@ -62,28 +62,28 @@ const UserDetail = () => {
         </div>
 
         <div className="flex items-center">
-          <label className="font-semibold w-40">Tempat Lahir</label>
-          <p className="border p-2 rounded bg-gray-100 flex-1">
-            {users.is_active ? "Active" : "Inactive"}
-          </p>
-        </div>
-
-        <div className="flex items-center">
-          <label className="font-semibold w-40">Tanggal Lahir</label>
-          <p className="border p-2 rounded bg-gray-100 flex-1">
-            {users.last_login?.substring(0, 10)}
-          </p>
-        </div>
-
-        <div className="flex items-center">
           <label className="font-semibold w-40">Status</label>
+          <p className="border p-2 rounded bg-gray-100 flex-1">
+            {users.is_active ? "Active" : "Non Active"}
+          </p>
+        </div>
+
+        <div className="flex items-center">
+          <label className="font-semibold w-40">Last Login</label>
+          <p className="border p-2 rounded bg-gray-100 flex-1">
+            {users.last_login ? users.last_login.substring(0, 10) : "N/A"}
+          </p>
+        </div>
+
+        <div className="flex items-center">
+          <label className="font-semibold w-40">Created At</label>
           <p className="border p-2 rounded bg-gray-100 flex-1">
             {users.created_at?.substring(0, 10)}
           </p>
         </div>
 
         <div className="flex items-center">
-          <label className="font-semibold w-40">Alamat</label>
+          <label className="font-semibold w-40">Updated At</label>
           <p className="border p-2 rounded bg-gray-100 flex-1">
             {users.updated_at?.substring(0, 10)}
           </p>

@@ -20,17 +20,16 @@ const List = () => {
   const [id, setId] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
-  const totalPages = Math.ceil(karyawans.length / pageSize);
+  const [search, setSearch] = useState("");
+  const [showKaryawans, setShowKaryawans] = useState(false);
+  const [filteredKaryawans, setFilteredKaryawans] = useState([]);
   
-
+  const displayedKaryawans = showKaryawans ? filteredKaryawans : karyawans;
+  const totalPages = Math.ceil(displayedKaryawans.length / pageSize);
   const startIndex = (currentPage - 1) * pageSize;
   const endIndex = startIndex + pageSize;
+  const currentKaryawans = displayedKaryawans.slice(startIndex, endIndex);
 
-  const currentKaryawans = karyawans.slice(startIndex, endIndex);
-
-  const checkFormFilled = (value) => {
-    setIsFormFilled(value.trim().length > 0);
-  };
   /*List*/
   const fetchDataKaryawans = async () => {
     try {
@@ -127,24 +126,73 @@ const List = () => {
       console.log(error);
     }
   };
+  /*Filter*/
+  const handleFilter = (e) => {
+    e.preventDefault();
+    const keyword = search.trim().toLowerCase();
+    if (keyword === "") {
+      toast.warning("Silakan masukkan keyword pencarian.");
+      return;
+    }
+    const filterKaryawans = karyawans.filter((item) => {
+      const cocokNik = item.nik?.toLowerCase().includes(keyword);
+      const cocokNama = item.nama?.toLowerCase().includes(keyword);
+      const cocokGender = item.jenis_kelamin?.toLowerCase().includes(keyword);
+      const cocokStatus = item.status?.toLowerCase().includes(keyword);
+      const cocokAlamat = item.alamat?.toLowerCase().includes(keyword);
+      return cocokNik || cocokNama || cocokGender || cocokStatus || cocokAlamat;
+    });
+    setFilteredKaryawans(filterKaryawans);
+    setShowKaryawans(true);
+    setCurrentPage(1);
+  };
   /*List*/
   useEffect(() => {
     fetchDataKaryawans();
     toast.success("Data karyawan berhasil diambil!");
   }, []);
+  useEffect(() => {
+    if (search.trim() === "") {
+      setShowKaryawans(false);
+      setFilteredKaryawans([]);
+      setCurrentPage(1);
+    }
+  }, [search]);
   return (
     <div className="w-full px-6 min-h-screen flex flex-col justify-center">
       <h4 className="text-center -mt-20 mb-10 text-black text-2xl md:text-2xl lg:text-[32px] leading-none font-bold">
         Daftar Karyawan
       </h4>
       <div className="w-full max-w-none overflow-x-auto lg:overflow-x-visible mt-5 px-3 rounded-xl shadow-xl">
-        <button
-          onClick={() => handleAdd()}
-          className="bg-blue-500 hover:bg-blue-600/50 ml-0 mb-3 flex items-center justify-center gap-2 text-white font-bold h-12 w-25 rounded active:scale-95"
-        >
-          <FaPlus />
-          Tambah
-        </button>
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-5">
+          {/* Tombol Tambah */}
+          <button
+            onClick={handleAdd}
+            className="bg-blue-500 hover:bg-blue-600/50 flex items-center justify-center gap-2 text-white font-bold h-12 w-25 rounded active:scale-95"
+          >
+            <FaPlus />
+            Tambah
+          </button>
+          {/* Pencarian */}
+          <form onSubmit={handleFilter}>
+            <div className="flex gap-3 items-end">
+              <input
+                id="search"
+                type="text"
+                placeholder="Masukkan NIK,Nama, Alamat, Gender atau Status"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="h-12 w-72 border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+              <button
+                type="submit"
+                className="bg-blue-500 hover:bg-blue-600/50 w-32 h-12 rounded-md text-sm text-white font-bold cursor-pointer"
+              >
+                Cari
+              </button>
+            </div>
+          </form>
+        </div>
         <table className="min-w-max w-full">
           <thead className="bg-blue-500 text-white">
             <tr>

@@ -16,14 +16,18 @@ const UserList = () => {
   const [isUpdate, setIsUpdate] = useState(false);
   const [isFormFilled, setIsFormFilled] = useState(false);
   const [id, setId] = useState("");
+  const [search, setSearch] = useState("");
+  const [showUsers, setShowUsers] = useState(false);
+  const [filteredUsers, setFilteredUsers] = useState([]);
+  const displayedUsers = showUsers ? filteredUsers : users;
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(5);
-  const totalPages = Math.ceil(users.length / pageSize);
+  const totalPages = Math.ceil(displayedUsers.length / pageSize);
 
   const startIndex = (currentPage - 1) * pageSize;
   const endIndex = startIndex + pageSize;
 
-  const currentUsers = users.slice(startIndex, endIndex);
+  const currentUsers = displayedUsers.slice(startIndex, endIndex);
 
   const checkFormFilled = (value) => {
     setIsFormFilled(value.trim().length > 0);
@@ -110,29 +114,88 @@ const UserList = () => {
     }
   };
   /*List*/
+  const handleFilter = (e) => {
+    e.preventDefault();
+    const keyword = search.trim().toLowerCase();
+    if (keyword === "") {
+      toast.warning("Silakan masukkan keyword pencarian.");
+      return;
+    }
+    const filterUsers = users.filter((item) => {
+      const cocokNik = String(item.nik ?? "")
+        .toLowerCase()
+        .includes(keyword);
+
+      const cocokUsername = String(item.username ?? "")
+        .toLowerCase()
+        .includes(keyword);
+
+      const cocokRole = String(item.role ?? "")
+        .toLowerCase()
+        .includes(keyword);
+
+      const status = item.is_active ? "active" : "non active";
+
+      const cocokIsActive = status.includes(keyword);
+
+      return cocokNik || cocokUsername || cocokRole || cocokIsActive;
+    });
+    setFilteredUsers(filterUsers);
+    setShowUsers(true);
+    setCurrentPage(1);
+  };
   useEffect(() => {
     fetchDataUsers();
     toast.success("Data pengguna berhasil diambil!");
   }, []);
+  useEffect(() => {
+    if (search.trim() === "") {
+      setShowUsers(false);
+      setFilteredUsers([]);
+      setCurrentPage(1);
+    }
+  }, [search]);
   return (
     <div className="w-full px-6 min-h-screen flex flex-col justify-center">
       <h4 className="text-center mt-3 mb-5 text-black text-2xl md:text-2xl lg:text-[32px] leading-none font-bold">
         Daftar User
       </h4>
       <div className="w-full max-w-none overflow-x-auto lg:overflow-x-visible mt-5 px-3 rounded-xl shadow-xl">
-        <button
-          onClick={() => handleAdd()}
-          className="bg-blue-500 hover:bg-blue-600/50 ml-0 mb-3 flex items-center justify-center gap-2 text-white font-bold h-12 w-25 rounded active:scale-95"
-        >
-          <FaPlus />
-          Tambah
-        </button>
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-5">
+          {/* Tombol Tambah */}
+          <button
+            onClick={handleAdd}
+            className="bg-blue-500 hover:bg-blue-600/50 flex items-center justify-center gap-2 text-white font-bold h-12 w-25 rounded active:scale-95"
+          >
+            <FaPlus />
+            Tambah
+          </button>
+          {/* Pencarian */}
+          <form onSubmit={handleFilter}>
+            <div className="flex gap-3 items-end">
+              <input
+                id="search"
+                type="text"
+                placeholder="Masukkan NIK, Username, Role atau Status"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="h-12 w-72 border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+              <button
+                type="submit"
+                className="bg-blue-500 hover:bg-blue-600/50 w-32 h-12 rounded-md text-sm text-white font-bold cursor-pointer"
+              >
+                Cari
+              </button>
+            </div>
+          </form>
+        </div>
         <table className="min-w-max w-full">
           <thead className="bg-blue-500 text-white">
             <tr>
               <td className="px-4 py-3 text-left text-xs font-bold">No</td>
               <td className="px-4 py-3 text-left text-xs font-bold">NIK</td>
-              <td className="px-4 py-3 text-left text-xs font-bold">Usename</td>
+              <td className="px-4 py-3 text-left text-xs font-bold">Username</td>
               <td className="px-4 py-3 text-left text-xs font-bold">Role</td>
               <td className="px-4 py-3 text-left text-xs font-bold">
                 Last Login
@@ -212,5 +275,4 @@ const UserList = () => {
     </div>
   );
 };
-
 export default UserList;
