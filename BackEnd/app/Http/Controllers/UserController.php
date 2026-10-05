@@ -26,8 +26,8 @@ class UserController extends Controller
 
     public function index(): JsonResponse
     {
-        //$users = User::all();
-        $users = User::where('is_active', true)->get();
+        $users = User::all();
+        //$users = User::where('is_active', true)->get();
 
         return response()->json($users);
     }
