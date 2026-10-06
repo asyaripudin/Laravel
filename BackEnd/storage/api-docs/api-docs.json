@@ -586,6 +586,126 @@
                     }
                 }
             }
+        },
+        "/api/users/{id}/profile": {
+            "get": {
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Menampilkan user profile berdasarkan ID",
+                "operationId": "getUserProfile",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID user",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "example": 3
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "User Profile ditemukan"
+                    },
+                    "404": {
+                        "description": "User Profile tidak ditemukan"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Mengubah data user profile",
+                "operationId": "updateUserProfile",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID user",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "example": 3
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "nama": {
+                                        "type": "string",
+                                        "example": "Rita"
+                                    },
+                                    "jenis_kelamin": {
+                                        "type": "string",
+                                        "example": "L"
+                                    },
+                                    "tempat_lahir": {
+                                        "type": "string",
+                                        "example": "Jakarta"
+                                    },
+                                    "tanggal_lahir": {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "example": "1990-05-20 00:00:00"
+                                    },
+                                    "status": {
+                                        "type": "string",
+                                        "example": "Kawin"
+                                    },
+                                    "alamat": {
+                                        "type": "string",
+                                        "example": "Jakarta"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "rita@gmail.com"
+                                    },
+                                    "no_telp": {
+                                        "type": "string",
+                                        "example": "0812345678"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "example": "password123"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "User Profile berhasil diperbarui"
+                    },
+                    "404": {
+                        "description": "User Profile tidak ditemukan"
+                    },
+                    "422": {
+                        "description": "Validasi gagal"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
         }
     },
     "components": {
