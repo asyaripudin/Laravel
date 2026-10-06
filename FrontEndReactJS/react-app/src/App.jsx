@@ -21,6 +21,7 @@ function App() {
         <Route path="/users-list" element={<UserListView />} />
         <Route path="/users/:id" element={<UserDetailView />} />
         <Route path="/users/:id/edit" element={<UserEditView />} />
+        <Route path="/users/:id/profile" element={<UserProfileView />} />
         <Route path="/footer" element={<FooterView />} />
       </Route>
     </Routes>
