@@ -32,8 +32,7 @@ Route::get('/users/{id}', [UserController::class, 'show']);
 Route::put('/users/update/{id}', [UserController::class, 'update']);
 Route::patch('/users/{nik}/deactivate', [UserController::class, 'delete']);
 Route::get('/users/{id}/profile', [UserController::class, 'profile']);
-Route::put('/users/{id}/profile/update', [UserController::class, 'updateProfile']);
-
+Route::put('/users/{id}/profile', [UserController::class, 'updateProfile']);
 
 // =========================
 // JWT PROTECTED
