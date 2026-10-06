@@ -78,6 +78,13 @@ const Navbar = () => {
         >
           Data User
         </Link>
+        <Link
+          className="text-sm text-neutral-800 whitespace-nowrap"
+          to="/users/:id/profile"
+          onClick={() => setMenuOpen(false)}
+        >
+          User Profile
+        </Link>
 
         {/* MOBILE LOGIN */}
         <Link

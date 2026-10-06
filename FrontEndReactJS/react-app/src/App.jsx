@@ -9,6 +9,7 @@ import EmployeeEditView from "./pages/EmployeeEditView";
 import UserListView from "./pages/UserListView";
 import UserDetailView from "./pages/UserDetailView";
 import UserEditView from "./pages/UserEditView";
+import UserProfileView from "./pages/UserProfileView";
 
 function App() {
   return (
