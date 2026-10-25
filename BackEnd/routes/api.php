@@ -44,3 +44,9 @@ Route::middleware('jwt.auth')->group(function () {
     // diletakkan di sini.
 
 });
+Route::get('/php-version-check', function () {
+    return response()->json([
+        'php_version' => PHP_VERSION,
+        'php_sapi' => PHP_SAPI,
+    ]);
+});
