@@ -44,9 +44,11 @@ Route::middleware('jwt.auth')->group(function () {
     // diletakkan di sini.
 
 });
+/* cek versi php di server/vercel
 Route::get('/php-version-check', function () {
     return response()->json([
         'php_version' => PHP_VERSION,
         'php_sapi' => PHP_SAPI,
     ]);
 });
+*/
