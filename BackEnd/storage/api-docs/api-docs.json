@@ -734,5 +734,39 @@
             "name": "Users",
             "description": "Users"
         }
-    ]
+    ],
+     "/api/me": {
+            "get": {
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Menampilkan user yang login",
+                "operationId": "getUserLogin",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID user",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "example": 3
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "User Login ditemukan"
+                    },
+                    "404": {
+                        "description": "User Login tidak ditemukan"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+     }
 }

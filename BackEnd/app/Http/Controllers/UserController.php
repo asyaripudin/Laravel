@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\{JsonResponse, Request};
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\{Auth, Hash};
 
 use App\Models\{Karyawan, User};
 use OpenApi\Attributes as OA;
@@ -256,33 +256,34 @@ class UserController extends Controller
         return response()->json((string) $nextNik);
     }
 
-    #[OA\Get
-    (
-        path: '/api/users/{id}/profile',
-        operationId: 'getUserProfile',
-        summary: 'Menampilkan user profile berdasarkan ID',
-        tags: ['Users'],
-        security: [['bearerAuth' => []]],
-        parameters: [
-        new OA\Parameter(
-            name: 'id',
-            description: 'ID user',
-            in: 'path',
-            required: true,
-            schema: new OA\Schema(type: 'integer'),
-            example: 3
-            )
-        ],
-        responses: [
-        new OA\Response(
-            response: 200,
-            description: 'User Profile ditemukan'
-        ),
-        new OA\Response(
-            response: 404,
-            description: 'User Profile tidak ditemukan'
-        )]
-    )
+    #[
+        OA\Get(
+            path: '/api/users/{id}/profile',
+            operationId: 'getUserProfile',
+            summary: 'Menampilkan user profile berdasarkan ID',
+            tags: ['Users'],
+            security: [['bearerAuth' => []]],
+            parameters: [
+                new OA\Parameter(
+                    name: 'id',
+                    description: 'ID user',
+                    in: 'path',
+                    required: true,
+                    schema: new OA\Schema(type: 'integer'),
+                    example: 3
+                )
+            ],
+            responses: [
+                new OA\Response(
+                    response: 200,
+                    description: 'User Profile ditemukan'
+                ),
+                new OA\Response(
+                    response: 404,
+                    description: 'User Profile tidak ditemukan'
+                )
+            ]
+        )
     ]
 
     public function profile(int $id)
@@ -306,37 +307,30 @@ class UserController extends Controller
             'email' => $karyawan->email,
             'no_telp' => $karyawan->no_telp,
             'photo' => $karyawan->photo,
-          ]);
-
+        ]);
     }
-    #[OA\Put
-    (
+    #[OA\Put(
         path: '/api/users/{id}/profile',
         operationId: 'updateUserProfile',
         summary: 'Mengubah data user profile',
         tags: ['Users'],
         security: [['bearerAuth' => []]],
-        parameters:
-        [
+        parameters: [
             new OA\Parameter(
-            name: 'id',
-            description: 'ID user',
-            in: 'path',
-            required: true,
-            schema: new OA\Schema(type: 'integer'),
-            example: 3
+                name: 'id',
+                description: 'ID user',
+                in: 'path',
+                required: true,
+                schema: new OA\Schema(type: 'integer'),
+                example: 3
             )
         ],
 
-        requestBody: new OA\RequestBody
-        (
+        requestBody: new OA\RequestBody(
             required: true,
-            content: new OA\JsonContent
-            (
-                properties:
-                [
-                    new OA\Property
-                    (
+            content: new OA\JsonContent(
+                properties: [
+                    new OA\Property(
                         property: 'nama',
                         type: 'string',
                         example: 'Rita'
@@ -387,20 +381,16 @@ class UserController extends Controller
                 ]
             )
         ),
-        responses:
-        [
-            new OA\Response
-            (
+        responses: [
+            new OA\Response(
                 response: 200,
                 description: 'User Profile berhasil diperbarui'
             ),
-            new OA\Response
-            (
+            new OA\Response(
                 response: 404,
                 description: 'User Profile tidak ditemukan'
             ),
-            new OA\Response
-            (
+            new OA\Response(
                 response: 422,
                 description: 'Validasi gagal'
             )
@@ -445,4 +435,71 @@ class UserController extends Controller
         ]);
     }
 
+     #[
+        OA\Get(
+            path: '/api/me',
+            operationId: 'getUserLogin',
+            summary: 'Menampilkan user yang login',
+            tags: ['Users'],
+            security: [['bearerAuth' => []]],
+            parameters: [
+                new OA\Parameter(
+                    name: 'id',
+                    description: 'ID user',
+                    in: 'path',
+                    required: true,
+                    schema: new OA\Schema(type: 'integer'),
+                    example: 3
+                )
+            ],
+            responses: [
+                new OA\Response(
+                    response: 200,
+                    description: 'User Login ditemukan'
+                ),
+                new OA\Response(
+                    response: 404,
+                    description: 'User Login tidak ditemukan'
+                )
+            ]
+        )
+    ]
+    public function me(): JsonResponse
+    {
+        $user = Auth::user();
+
+        if (!$user) {
+            return response()->json([
+                'message' => 'Unauthenticated',
+            ], 401);
+        }
+
+        $karyawan = Karyawan::where('nik', $user->nik)->first();
+
+        if (!$karyawan) {
+            return response()->json([
+                'message' => 'Data karyawan tidak ditemukan',
+            ], 404);
+        }
+
+        return response()->json([
+            'data' => [
+                'id' => $user->id,
+                'nik' => $user->nik,
+                'username' => $user->username,
+                'role' => $user->role,
+                'is_active' => $user->is_active,
+
+                'nama' => $karyawan->nama,
+                'jenis_kelamin' => $karyawan->jenis_kelamin,
+                'tempat_lahir' => $karyawan->tempat_lahir,
+                'tanggal_lahir' => $karyawan->tanggal_lahir,
+                'status' => $karyawan->status,
+                'alamat' => $karyawan->alamat,
+                'email' => $karyawan->email,
+                'no_telp' => $karyawan->no_telp,
+                'photo' => $karyawan->photo,
+            ],
+        ]);
+    }
 }
