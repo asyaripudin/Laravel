@@ -21,14 +21,13 @@ return Application::configure(basePath: dirname(__DIR__))
                      Request::HEADER_X_FORWARDED_PORT |
                      Request::HEADER_X_FORWARDED_PROTO
         );
+
+        $middleware->alias([
+            'jwt.auth' => JWTAuthenticate::class,
+        ]);
     })
-    //->withMiddleware(function (Middleware $middleware): void {
-      //  $middleware->alias([
-        //    'jwt.auth' => JWTAuthenticate::class,
-        //]);
-    //})
     ->withExceptions(function (Exceptions $exceptions): void {
-       // $exceptions->shouldRenderJsonWhen(
-         //   fn(Request $request) => $request->is('api/*') || $request->expectsJson(),
-        //);
-    })->create();
+        //
+    })
+    ->create();
+
