@@ -706,36 +706,8 @@
                     }
                 ]
             }
-        }
-    },
-    "components": {
-        "securitySchemes": {
-            "bearerAuth": {
-                "type": "http",
-                "bearerFormat": "JWT",
-                "scheme": "bearer"
-            }
-        }
-    },
-    "tags": [
-        {
-            "name": "Authentication",
-            "description": "Authentication"
         },
-        {
-            "name": "Database",
-            "description": "Database"
-        },
-        {
-            "name": "Karyawans",
-            "description": "Karyawans"
-        },
-        {
-            "name": "Users",
-            "description": "Users"
-        }
-    ],
-     "/api/me": {
+        "/api/me": {
             "get": {
                 "tags": [
                     "Users"
@@ -768,5 +740,33 @@
                     }
                 ]
             }
-     }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "bearerFormat": "JWT",
+                "scheme": "bearer"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Authentication",
+            "description": "Authentication"
+        },
+        {
+            "name": "Database",
+            "description": "Database"
+        },
+        {
+            "name": "Karyawans",
+            "description": "Karyawans"
+        },
+        {
+            "name": "Users",
+            "description": "Users"
+        }
+    ]
 }
