@@ -175,10 +175,22 @@ class KaryawanController extends Controller
             )
         ]
     )]
-    public function show(string $id): JsonResponse
+    public function show(string $nik): JsonResponse
     {
-        $karyawan = Karyawan::findOrFail($id);
-        return response()->json($karyawan);
+        $karyawan = Karyawan::where('nik', $nik)->first();
+
+        if (!$karyawan) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Data karyawan tidak ditemukan dengan NIK: ' . $nik
+            ], 404);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Data karyawan berhasil ditemukan',
+            'data' => $karyawan
+        ], 200);
     }
 
     #[OA\Put(

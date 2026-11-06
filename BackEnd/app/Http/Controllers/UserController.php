@@ -118,15 +118,11 @@ class UserController extends Controller
         ]
     )]
 
-    public function show(string $nik): JsonResponse
+    public function show(string $id): JsonResponse
     {
-        $karyawan = Karyawan::where('nik', $nik)->firstOrFail();
+       $User = User::findOrFail($id);
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Data karyawan berhasil ditemukan',
-            'data' => $karyawan
-        ], 200);
+       return response()->json($User);
     }
 
     #[OA\Put(
