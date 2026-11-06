@@ -234,23 +234,23 @@
                 ]
             }
         },
-        "/api/karyawans/{id}": {
+        "/api/karyawans/{nik}": {
             "get": {
                 "tags": [
                     "Karyawans"
                 ],
-                "summary": "Menampilkan Karyawan berdasarkan ID",
-                "operationId": "d15856a3103b758c7b32391cf7ce96ec",
+                "summary": "Menampilkan Karyawan berdasarkan NIK",
+                "operationId": "71ea73ba65b1c56a8a33168460297da4",
                 "parameters": [
                     {
-                        "name": "id",
+                        "name": "nik",
                         "in": "path",
-                        "description": "ID karyawan",
+                        "description": "NIK karyawan",
                         "required": true,
                         "schema": {
-                            "type": "integer"
+                            "type": "string"
                         },
-                        "example": 3
+                        "example": "2025000003"
                     }
                 ],
                 "responses": {
