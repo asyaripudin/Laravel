@@ -118,11 +118,15 @@ class UserController extends Controller
         ]
     )]
 
-    public function show(string $id): JsonResponse
+    public function show(string $nik): JsonResponse
     {
-        $user = User::findOrFail($id);
+        $karyawan = Karyawan::where('nik', $nik)->firstOrFail();
 
-        return response()->json($user);
+        return response()->json([
+            'success' => true,
+            'message' => 'Data karyawan berhasil ditemukan',
+            'data' => $karyawan
+        ], 200);
     }
 
     #[OA\Put(
@@ -435,7 +439,7 @@ class UserController extends Controller
         ]);
     }
 
-     #[
+    #[
         OA\Get(
             path: '/api/me',
             operationId: 'getUserLogin',

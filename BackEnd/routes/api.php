@@ -22,7 +22,7 @@ Route::middleware('jwt.auth')->group(function () {
 
     Route::get('/users/list', [UserController::class, 'index']);
     Route::post('/users/add', [UserController::class, 'store']);
-    Route::get('/users/{id}', [UserController::class, 'show']);
+    Route::get('/users/{nik}', [UserController::class, 'show']);
     Route::put('/users/update/{id}', [UserController::class, 'update']);
     Route::patch('/users/{nik}/deactivate', [UserController::class, 'delete']);
     Route::get('/users/{id}/profile', [UserController::class, 'profile']);
