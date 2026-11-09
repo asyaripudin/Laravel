@@ -83,9 +83,9 @@ class UserController extends Controller
         $user = User::create([
             'nik' => $request->nik,
             'username' => $request->username,
-            'password' => Hash::make($request->password),
-            'role' => $request->role,
-            'is_active' => $request->is_active ?? true,
+            'password' => Hash::make('12345678'),
+            'role' => 'Staff',
+            'is_active' => true,
         ]);
 
         return response()->json($user, 201);
