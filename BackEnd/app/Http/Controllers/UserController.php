@@ -413,6 +413,7 @@ class UserController extends Controller
             'email' => 'nullable|email',
             'no_telp' => 'nullable|string|max:20',
             'password' => 'nullable|string|min:6',
+            'photo' => 'nullable|url|max:1024',
         ]);
 
         // Update data Karyawan
@@ -424,7 +425,7 @@ class UserController extends Controller
         $karyawan->alamat = $request->alamat;
         $karyawan->email = $request->email;
         $karyawan->no_telp = $request->no_telp;
-
+        $karyawan->photo = $request->photo ?? $karyawan->photo;
         $karyawan->save();
 
         // Update password User jika diisi
