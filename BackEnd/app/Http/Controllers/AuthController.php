@@ -98,6 +98,10 @@ class AuthController extends Controller
             'role' => $user->role,
         ])->fromUser($user);
 
+        // Update tanggal dan waktu login terakhir
+        $user->last_login = now();
+        $user->save();
+
         return response()->json([
             'message' => 'Login berhasil',
             'user' => [
@@ -124,8 +128,8 @@ class AuthController extends Controller
                 60,
                 '/',
                 null,
-                true,//secure
-                true,//http only
+                true, //secure
+                true, //http only
                 false,
                 'Lax'
             ))
@@ -135,8 +139,8 @@ class AuthController extends Controller
                 60,
                 '/',
                 null,
-                true,//secure
-                true,//http only
+                true, //secure
+                true, //http only
                 false,
                 'Lax'
             ))
@@ -146,8 +150,8 @@ class AuthController extends Controller
                 60,
                 '/',
                 null,
-                true,//secure
-                true,//http only
+                true, //secure
+                true, //http only
                 false,
                 'Lax'
             ));
