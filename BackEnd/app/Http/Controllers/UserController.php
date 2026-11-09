@@ -120,9 +120,9 @@ class UserController extends Controller
 
     public function show(string $id): JsonResponse
     {
-       $User = User::findOrFail($id);
+        $User = User::findOrFail($id);
 
-       return response()->json($User);
+        return response()->json($User);
     }
 
     #[OA\Put(
@@ -400,7 +400,9 @@ class UserController extends Controller
     public function updateProfile(Request $request, int $id)
     {
         $user = User::findOrFail($id);
+
         $karyawan = Karyawan::where('nik', $user->nik)->firstOrFail();
+
         $request->validate([
             'nama' => 'required|string|max:255',
             'jenis_kelamin' => 'required|string',
@@ -412,6 +414,7 @@ class UserController extends Controller
             'no_telp' => 'nullable|string|max:20',
             'password' => 'nullable|string|min:6',
         ]);
+
         // Update data Karyawan
         $karyawan->nama = $request->nama;
         $karyawan->jenis_kelamin = $request->jenis_kelamin;
@@ -421,9 +424,10 @@ class UserController extends Controller
         $karyawan->alamat = $request->alamat;
         $karyawan->email = $request->email;
         $karyawan->no_telp = $request->no_telp;
+
         $karyawan->save();
 
-        // Update password User jika password diisi
+        // Update password User jika diisi
         if ($request->filled('password')) {
             $user->password = Hash::make($request->password);
             $user->save();
