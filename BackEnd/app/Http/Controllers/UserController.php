@@ -446,16 +446,6 @@ class UserController extends Controller
             summary: 'Menampilkan user yang login',
             tags: ['Users'],
             security: [['bearerAuth' => []]],
-            parameters: [
-                new OA\Parameter(
-                    name: 'id',
-                    description: 'ID user',
-                    in: 'path',
-                    required: true,
-                    schema: new OA\Schema(type: 'integer'),
-                    example: 3
-                )
-            ],
             responses: [
                 new OA\Response(
                     response: 200,
