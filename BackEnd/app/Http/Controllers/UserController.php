@@ -187,12 +187,18 @@ class UserController extends Controller
             'nik' => $request->nik,
             'username' => $request->username,
             'role' => $request->role,
-            'password' => Hash::make($request->password),
             'is_active' => $request->is_active,
         ]);
 
+        // Password hanya diperbarui jika dikirim dan tidak kosong
+        if ($request->filled('password')) {
+            $user->password = Hash::make($request->password);
+            $user->save();
+        }
+
         return response()->json($user);
     }
+
     #[OA\Patch(
         path: '/api/users/{nik}/deactivate',
         summary: 'Menonaktifkan user',
