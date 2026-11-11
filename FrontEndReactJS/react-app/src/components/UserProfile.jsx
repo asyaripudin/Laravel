@@ -6,6 +6,7 @@ import uploadToCloudinary from "../utils/cloudinary";
 
 const UserProfile = () => {
   const { id } = useParams();
+  const [role, setRole] = useState("");
   const [userId, setUserId] = useState(null);
   const navigate = useNavigate();
   const [nik, setNik] = useState("");
@@ -48,6 +49,7 @@ const UserProfile = () => {
         setAlamat(data.alamat ?? "");
         setEmail(data.email ?? "");
         setNoTelp(data.no_telp ?? "");
+        setRole(data.role ?? "");
 
         setPassword("");
 
@@ -66,46 +68,7 @@ const UserProfile = () => {
 
     fetchUser();
   }, []);
-  /*
-  useEffect(() => {
-    if (!nik) return;
-
-    let cancelled = false;
-
-    const extensions = ["jpg", "jpeg", "png", "gif", "tif"];
-
-    const checkPhoto = async () => {
-      for (const ext of extensions) {
-        const url = `/photo/${nik}.${ext}`;
-
-        const exists = await new Promise((resolve) => {
-          const img = new Image();
-
-          img.onload = () => resolve(true);
-          img.onerror = () => resolve(false);
-          img.src = url;
-        });
-
-        if (exists) {
-          if (!cancelled) {
-            setPhotoUrl(url);
-          }
-          return;
-        }
-      }
-
-      if (!cancelled) {
-        setPhotoUrl("");
-      }
-    };
-
-    checkPhoto();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [nik]);
-  */
+  
   const handlePhotoChange = (e) => {
     const selectedFile = e.target.files?.[0];
 
@@ -376,8 +339,9 @@ const UserProfile = () => {
             required
           />
         </div>
+        {role === "Staff" && (
         <div className="w-full">
-          <label className="text-black/70 font-bold" htmlFor="no_telp">
+          <label className="text-black/70 font-bold" htmlFor="password">
             Password
           </label>
           <input
@@ -388,6 +352,7 @@ const UserProfile = () => {
             type="text"
           />
         </div>
+        )}
         <div className="w-full">
           <label className="text-black/70 font-bold" htmlFor="no_telp">
             Photo

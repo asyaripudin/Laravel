@@ -55,7 +55,7 @@ const UserDetail = () => {
         </div>
 
         <div className="flex items-center">
-          <label className="font-semibold w-40">Nama</label>
+          <label className="font-semibold w-40">Username</label>
           <p className="border p-2 rounded bg-gray-100 flex-1">
             {users.username}
           </p>
