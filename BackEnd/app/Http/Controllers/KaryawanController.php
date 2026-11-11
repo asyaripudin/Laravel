@@ -235,8 +235,9 @@ class KaryawanController extends Controller
 
                     new OA\Property(
                         property: 'tanggal_lahir',
-                        type: 'datetime',
-                        example: ''
+                        type: 'string',
+                        format: 'date',
+                        example: '1990-01-01'
                     ),
                     new OA\Property(
                         property: 'status',

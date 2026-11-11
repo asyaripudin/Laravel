@@ -268,23 +268,23 @@
                 ]
             }
         },
-        "/api/karyawans/update/{id}": {
+        "/api/karyawans/update/{nik}": {
             "put": {
                 "tags": [
                     "Karyawans"
                 ],
                 "summary": "Mengubah data karyawan",
-                "operationId": "e2f25c582706aa90ee59bdd2ee4cc600",
+                "operationId": "0891e0342067978ac1c8081936c56ffd",
                 "parameters": [
                     {
-                        "name": "id",
+                        "name": "nik",
                         "in": "path",
-                        "description": "ID karyawan",
+                        "description": "NIK karyawan",
                         "required": true,
                         "schema": {
-                            "type": "integer"
+                            "type": "string"
                         },
-                        "example": 3
+                        "example": "2025000003"
                     }
                 ],
                 "requestBody": {
@@ -311,8 +311,8 @@
                                     },
                                     "tanggal_lahir": {
                                         "type": "string",
-                                        "format": "date-time",
-                                        "example": ""
+                                        "format": "date",
+                                        "example": "1990-01-01"
                                     },
                                     "status": {
                                         "type": "string",
@@ -714,18 +714,6 @@
                 ],
                 "summary": "Menampilkan user yang login",
                 "operationId": "getUserLogin",
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "path",
-                        "description": "ID user",
-                        "required": true,
-                        "schema": {
-                            "type": "integer"
-                        },
-                        "example": 3
-                    }
-                ],
                 "responses": {
                     "200": {
                         "description": "User Login ditemukan"
