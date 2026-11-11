@@ -14,12 +14,14 @@ import LoginView from "./pages/LoginView";
 import StaffView from "./pages/StaffView";
 import LogoutView from "./pages/LogoutView";
 import RegisterView from "./pages/RegisterView";
+import AboutView from "./pages/AboutView";
 
 function App() {
   return (
     <Routes>
       <Route element={<MainLayout />}>
-      <Route path="/add" element={<RegisterView />} />
+        <Route path="/add" element={<RegisterView />} />
+        <Route path="/about" element={<AboutView />} />
         <Route path="/admin" element={<AdminView />} />
         <Route path="/staff" element={<StaffView />} />
         <Route path="/karyawans-list" element={<EmployeeListView />} />

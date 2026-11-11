@@ -7,3 +7,9 @@ img.photo{
     width: 120px;
     height: 125px;
 }
+p.tentang_kami{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: medium;
+    text-align: justify;
+    line-height: 2;
+}
