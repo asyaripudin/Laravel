@@ -93,19 +93,11 @@ const Navbar = () => {
         </Link>
         {/* MOBILE LOGIN */}
         <Link
-          to="/"
+          to="/logout"
           onClick={() => setMenuOpen(false)}
           className="md:hidden text-black text-sm"
         >
-          Masuk
-        </Link>
-        {/* MOBILE REGISTER */}
-        <Link
-          to="/register"
-          onClick={() => setMenuOpen(false)}
-          className="md:hidden text-black text-sm"
-        >
-          Daftar
+          Keluar
         </Link>
       </div>
       {/* DESKTOP LOGIN & REGISTER */}
