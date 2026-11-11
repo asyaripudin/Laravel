@@ -193,7 +193,6 @@ class UserController extends Controller
 
         return response()->json($user);
     }
-
     #[OA\Patch(
         path: '/api/users/{nik}/deactivate',
         summary: 'Menonaktifkan user',
@@ -211,25 +210,28 @@ class UserController extends Controller
             )
         ],
         responses: [
-            new OA\Response(
-                response: 200,
-                description: 'User berhasil dinonaktifkan'
-            ),
-            new OA\Response(
-                response: 404,
-                description: 'User tidak ditemukan'
-            )
+            new OA\Response(response: 200, description: 'User berhasil dinonaktifkan'),
+            new OA\Response(response: 404, description: 'User tidak ditemukan')
         ]
     )]
-
     public function delete(string $nik): JsonResponse
     {
-        $user = User::where('nik', $nik)->firstOrFail();
+        $user = User::where('nik', $nik)->first();
+
+        if (!$user) {
+            return response()->json([
+                'message' => 'User dengan NIK ' . $nik . ' tidak ditemukan.'
+            ], 404);
+        }
+
         $user->update([
             'is_active' => false,
         ]);
 
-        return response()->json($user);
+        return response()->json([
+            'message' => 'User berhasil dinonaktifkan.',
+            'data' => $user
+        ], 200);
     }
 
     #[OA\Get(

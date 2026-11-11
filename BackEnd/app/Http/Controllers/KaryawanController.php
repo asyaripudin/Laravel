@@ -291,9 +291,9 @@ class KaryawanController extends Controller
         ]
     )]
 
+
     public function update(Request $request, string $nik): JsonResponse
     {
-
         $karyawan = Karyawan::where('nik', $nik)->firstOrFail();
 
         $data = $request->only([
@@ -311,16 +311,19 @@ class KaryawanController extends Controller
 
         DB::transaction(function () use ($karyawan, $data) {
 
-            // Pisahkan password dari data tabel karyawans
             $password = $data['password'] ?? null;
             unset($data['password']);
-            // Update data karyawan
+
             $karyawan->update($data);
 
-            // Jika password dikirim, update password di tabel users
-            if ($password !== null) {
+            if (!empty($password)) {
+                $user = User::where('nik', $karyawan->nik)->first();
 
-                $user = User::where('nik', $karyawan->nik)->firstOrFail();
+                if (!$user) {
+                    throw new \Exception(
+                        'Akun User dengan NIK ' . $karyawan->nik . ' tidak ditemukan.'
+                    );
+                }
 
                 $user->update([
                     'password' => Hash::make($password),
