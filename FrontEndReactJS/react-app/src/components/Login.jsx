@@ -173,7 +173,7 @@ function Login() {
 
         {/* REGISTER */}
         <div className="flex items-center justify-center">
-          <div className="px-6 -mt-3 text-sm text-gray-500">
+          <div className="px-6 -mt-1 text-sm text-gray-500">
             Tidak mempunyai akun?{" "}
             <Link to="/register" className="text-blue-500 underline">
               Daftar

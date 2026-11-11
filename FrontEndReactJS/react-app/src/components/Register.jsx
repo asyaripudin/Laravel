@@ -453,7 +453,7 @@ const Register = () => {
         </div>
         {!isAddKaryawan && (
           <div className="flex items-center justify-center">
-            <div className="px-6 -mt-3 text-sm text-gray-500">
+            <div className="px-6 -mt-1 text-sm text-gray-500">
               Sudah mempunyai akun?{" "}
               <Link to="/" className="text-blue-500 underline">
                 Masuk

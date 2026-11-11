@@ -3,11 +3,11 @@ import "../App.css";
 
 const About = () => {
   return (
-    <div className="min-h-screen bg-gray-100 px-20 py-10">
+    <div className="min-h-screen bg-gray-100 px-4 sm:px-6 lg:px-20 py-6 sm:py-10">
       <div className="grid grid-cols-1 gap-6 w-full">
         <div className="bg-white p-5 rounded-xl shadow-sm">
           <h1 className="text-xl font-bold text-gray-800 text-left -mt-2">
-            Tentang Kami
+            Tentang Developer
           </h1>
           <p className="tentang_kami mt-2.5">
             Selamat datang di Website Portofolio Pengembangan Aplikasi Web.
@@ -23,13 +23,13 @@ const About = () => {
             TiDB serta Cloudinary untuk pengelolaan dan penyimpanan foto.
           </p>
           <p className="tentang_kami">
-            Melalui proyek ini, kami ingin menunjukkan bagaimana sebuah aplikasi
+            Melalui proyek ini, saya ingin menunjukkan bagaimana sebuah aplikasi
             web dapat dibangun dengan mengintegrasikan berbagai teknologi modern
             menjadi sebuah sistem yang terstruktur, responsif, dan mudah
             digunakan.
           </p>
-          <p className="tentang_kmai">
-            Kami percaya bahwa proses belajar terbaik adalah melalui praktik
+          <p className="tentang_kami">
+            Saya percaya bahwa proses belajar terbaik adalah melalui praktik
             langsung, membangun aplikasi nyata, menghadapi berbagai tantangan
             teknis, dan terus melakukan perbaikan.
           </p>

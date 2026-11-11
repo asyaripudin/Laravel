@@ -66,7 +66,7 @@ const Navbar = () => {
           to="/about"
           onClick={() => setMenuOpen(false)}
         >
-          Tentang Kami
+          Tentang Developer
         </Link>
         <Link
           className="text-sm text-neutral-800 whitespace-nowrap"
