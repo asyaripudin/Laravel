@@ -18,7 +18,7 @@ Route::middleware('jwt.auth')->group(function () {
     Route::get('/karyawans/list', [KaryawanController::class, 'index']);
     Route::post('/karyawans/add', [KaryawanController::class, 'store']);
     Route::get('/karyawans/{nik}', [KaryawanController::class, 'show']);
-    Route::put('/karyawans/update/{id}', [KaryawanController::class, 'update']);
+    Route::put('/karyawans/update/{nik}', [KaryawanController::class, 'update']);
 
     Route::get('/users/list', [UserController::class, 'index']);
     Route::post('/users/add', [UserController::class, 'store']);

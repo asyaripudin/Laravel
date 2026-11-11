@@ -194,18 +194,18 @@ class KaryawanController extends Controller
     }
 
     #[OA\Put(
-        path: '/api/karyawans/update/{id}',
+        path: '/api/karyawans/update/{nik}',
         summary: 'Mengubah data karyawan',
         tags: ['Karyawans'],
         security: [['bearerAuth' => []]],
         parameters: [
             new OA\Parameter(
-                name: 'id',
-                description: 'ID karyawan',
+                name: 'nik',
+                description: 'NIK karyawan',
                 in: 'path',
                 required: true,
-                schema: new OA\Schema(type: 'integer'),
-                example: 3
+                schema: new OA\Schema(type: 'string'),
+                example: '2025000003'
             )
         ],
         requestBody: new OA\RequestBody(
@@ -290,10 +290,10 @@ class KaryawanController extends Controller
         ]
     )]
 
-    public function update(Request $request, string $id): JsonResponse
+    public function update(Request $request, string $nik): JsonResponse
     {
 
-        $karyawan = Karyawan::findOrFail($id);
+        $karyawan = Karyawan::where('nik', $nik)->firstOrFail();
 
         $data = $request->only([
             'nama',
