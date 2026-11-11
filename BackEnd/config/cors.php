@@ -15,7 +15,9 @@ return [
         'http://localhost:5175',
         'http://127.0.0.1:8001',
         'http://localhost:8001',
+        'https://frontend-react.pages.dev',
     ],
+
 
     'allowed_origins_patterns' => [],
 
@@ -23,7 +25,7 @@ return [
 
     'exposed_headers' => [],
 
-    'max_age' => 86400,
+    'max_age' => 0,
 
     'supports_credentials' => true,
 
