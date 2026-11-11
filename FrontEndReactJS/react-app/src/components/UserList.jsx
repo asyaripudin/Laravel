@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import customFetch from "../Config/db.js";
+import customFetch from "../config/db.js";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router";
 import { FaPlus, FaEye, FaEdit, FaTrash } from "react-icons/fa";
@@ -22,7 +22,7 @@ const UserList = () => {
   const displayedUsers = showUsers ? filteredUsers : users;
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(5);
-  const totalPages = Math.ceil(displayedUsers.length / pageSize);
+  const totalPages = Math.max(1, Math.ceil(displayedUsers.length / pageSize));
 
   const startIndex = (currentPage - 1) * pageSize;
   const endIndex = startIndex + pageSize;
@@ -32,6 +32,7 @@ const UserList = () => {
   const checkFormFilled = (value) => {
     setIsFormFilled(value.trim().length > 0);
   };
+   
   /*List*/
   const fetchDataUsers = async () => {
     try {
@@ -146,7 +147,6 @@ const UserList = () => {
   };
   useEffect(() => {
     fetchDataUsers();
-    toast.success("Data pengguna berhasil diambil!");
   }, []);
   useEffect(() => {
     if (search.trim() === "") {
@@ -163,13 +163,13 @@ const UserList = () => {
       <div className="w-full max-w-none overflow-x-auto lg:overflow-x-visible mt-5 px-3 rounded-xl shadow-xl">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-5">
           {/* Tombol Tambah */}
-          <button
-            onClick={handleAdd}
-            className="bg-blue-500 hover:bg-blue-600/50 flex items-center justify-center gap-2 text-white font-bold h-12 w-25 rounded active:scale-95"
-          >
-            <FaPlus />
-            Tambah
-          </button>
+            <button
+              onClick={handleAdd}
+              className="bg-blue-500 hover:bg-blue-600/50 flex items-center justify-center gap-2 text-white font-bold h-12 w-25 rounded active:scale-95"
+            >
+              <FaPlus />
+              Tambah
+            </button>
           {/* Pencarian */}
           <form onSubmit={handleFilter}>
             <div className="flex gap-3 items-end">
@@ -195,7 +195,9 @@ const UserList = () => {
             <tr>
               <td className="px-4 py-3 text-left text-xs font-bold">No</td>
               <td className="px-4 py-3 text-left text-xs font-bold">NIK</td>
-              <td className="px-4 py-3 text-left text-xs font-bold">Username</td>
+              <td className="px-4 py-3 text-left text-xs font-bold">
+                Username
+              </td>
               <td className="px-4 py-3 text-left text-xs font-bold">Role</td>
               <td className="px-4 py-3 text-left text-xs font-bold">
                 Last Login
@@ -207,8 +209,8 @@ const UserList = () => {
                 Updated At
               </td>
               <td className="px-4 py-3 text-center text-xs font-bold">
-                Action
-              </td>
+                  Action
+              </td>            
             </tr>
           </thead>
           <tbody>
@@ -228,24 +230,24 @@ const UserList = () => {
                 </td>
                 <td className="px-4 py-3 text-left text-xs">
                   {item.updated_at ? item.updated_at.substring(0, 10) : "N/A"}
-                </td>
+                </td>               
                 <td className="px-4 py-3 text-center justify-center">
-                  <div className="flex gap-x-2 justify-center">
-                    <button
-                      onClick={() => handleDetail(item.id)}
-                      className="bg-blue-500 hover:bg-blue-600/50 py-2 px-2 shadow text-white rounded-lg cursor-pointer"
-                      title="Detail"
-                    >
-                      <FaEye size={12} />
-                    </button>
-                    <button
-                      onClick={() => handleDelete(item.nik)}
-                      className="bg-red-500 hover:bg-red-600/50 py-2 px-2 shadow text-white rounded-lg cursor-pointer"
-                    >
-                      <FaTrash size={12} />
-                    </button>
-                  </div>
-                </td>
+                    <div className="flex gap-x-2 justify-center">
+                      <button
+                        onClick={() => handleDetail(item.id)}
+                        className="bg-blue-500 hover:bg-blue-600/50 py-2 px-2 shadow text-white rounded-lg cursor-pointer"
+                        title="Detail"
+                      >
+                        <FaEye size={12} />
+                      </button>
+                      <button
+                        onClick={() => handleDelete(item.id)}
+                        className="bg-red-500 hover:bg-red-600/50 py-2 px-2 shadow text-white rounded-lg cursor-pointer"
+                      >
+                        <FaTrash size={12} />
+                      </button>
+                    </div>
+                </td>              
               </tr>
             ))}
           </tbody>

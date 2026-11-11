@@ -2,9 +2,13 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { SlClose } from "react-icons/sl";
+//import { useNavigate } from "react-router";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const user = JSON.parse(sessionStorage.getItem("user") || "null");
+  const homePath = user?.role === "Staff" ? "/staff" : "/admin";
+  //const navigate = useNavigate();
   return (
     <nav className="sticky top-0 z-50 flex items-center w-full bg-blue-300 px-4 md:px-8 lg:px-12 h-14">
       {/* LOGO + TITLE */}
@@ -52,7 +56,7 @@ const Navbar = () => {
         {/* MENU */}
         <Link
           className="text-sm text-neutral-800 whitespace-nowrap"
-          to="/"
+          to={homePath}
           onClick={() => setMenuOpen(false)}
         >
           Beranda
@@ -71,24 +75,25 @@ const Navbar = () => {
         >
           Data Karyawan
         </Link>
+        {user?.role === "Admin" && (
+          <Link
+            className="text-sm text-neutral-800 whitespace-nowrap"
+            to="/users-list"
+            onClick={() => setMenuOpen(false)}
+          >
+            Data User
+          </Link>
+        )}
         <Link
           className="text-sm text-neutral-800 whitespace-nowrap"
-          to="/users-list"
-          onClick={() => setMenuOpen(false)}
-        >
-          Data User
-        </Link>
-        <Link
-          className="text-sm text-neutral-800 whitespace-nowrap"
-          to="/users/:id/profile"
+          to="/profile"
           onClick={() => setMenuOpen(false)}
         >
           User Profile
         </Link>
-
         {/* MOBILE LOGIN */}
         <Link
-          to="/login"
+          to="/"
           onClick={() => setMenuOpen(false)}
           className="md:hidden text-black text-sm"
         >
@@ -105,12 +110,15 @@ const Navbar = () => {
       </div>
       {/* DESKTOP LOGIN & REGISTER */}
       <div className="hidden md:flex items-center gap-3 ml-8 shrink-0">
-        <Link to="/login" className="text-black text-sm cursor-pointer">
-          Masuk
+        <Link to="/logout" className="text-black text-sm cursor-pointer">
+          Keluar
         </Link>
+
+        {/*
         <Link to="/register" className="text-black text-sm cursor-pointer">
           Daftar
         </Link>
+        */}
       </div>
       {/* MOBILE BURGER */}
       <button

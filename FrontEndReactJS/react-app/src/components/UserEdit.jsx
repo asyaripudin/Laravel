@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import customFetch from "../Config/db.js";
+import customFetch from "../config/db.js";
 import { toast } from "react-toastify";
 
 const UserEdit = () => {

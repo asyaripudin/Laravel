@@ -1,7 +1,7 @@
 import { Routes, Route } from "react-router";
 import "./App.css";
 import MainLayout from "./layouts/MainLayout";
-import HomeView from "./pages/HomeView";
+import AdminView from "./pages/AdminView";
 import FooterView from "./pages/FooterView";
 import EmployeeListView from "./pages/EmployeeListView";
 import EmployeeDetailView from "./pages/EmployeeDetailView";
@@ -10,21 +10,30 @@ import UserListView from "./pages/UserListView";
 import UserDetailView from "./pages/UserDetailView";
 import UserEditView from "./pages/UserEditView";
 import UserProfileView from "./pages/UserProfileView";
+import LoginView from "./pages/LoginView";
+import StaffView from "./pages/StaffView";
+import LogoutView from "./pages/LogoutView";
+import RegisterView from "./pages/RegisterView";
 
 function App() {
   return (
     <Routes>
       <Route element={<MainLayout />}>
-        <Route path="/" element={<HomeView />} />
+      <Route path="/add" element={<RegisterView />} />
+        <Route path="/admin" element={<AdminView />} />
+        <Route path="/staff" element={<StaffView />} />
         <Route path="/karyawans-list" element={<EmployeeListView />} />
-        <Route path="/karyawans/:id" element={<EmployeeDetailView />} />
-        <Route path="/karyawans/:id/edit" element={<EmployeeEditView />} />
+        <Route path="/karyawans/:nik" element={<EmployeeDetailView />} />
+        <Route path="/karyawans/:nik/edit" element={<EmployeeEditView />} />
         <Route path="/users-list" element={<UserListView />} />
         <Route path="/users/:id" element={<UserDetailView />} />
         <Route path="/users/:id/edit" element={<UserEditView />} />
-        <Route path="/users/:id/profile" element={<UserProfileView />} />
+        <Route path="/profile" element={<UserProfileView />} />
         <Route path="/footer" element={<FooterView />} />
+        <Route path="/logout" element={<LogoutView />} />
       </Route>
+      <Route path="/" element={<LoginView />} />
+      <Route path="/register" element={<RegisterView />} />
     </Routes>
   );
 }

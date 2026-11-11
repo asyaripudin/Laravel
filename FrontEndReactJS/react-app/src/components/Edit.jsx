@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import customFetch from "../Config/db.js";
+import customFetch from "../config/db.js";
 import { toast } from "react-toastify";
 
 const Edit = () => {
-  const { id } = useParams();
+  const { nik } = useParams();
   const navigate = useNavigate();
 
-  const [nik, setNik] = useState("");
+  //const [nik, setNik] = useState("");
   const [nama, setNama] = useState("");
   const [jenis_kelamin, setJenisKelamin] = useState("");
   const [tempat_lahir, setTempatLahir] = useState("");
@@ -19,50 +19,50 @@ const Edit = () => {
 
   // Ambil data karyawan berdasarkan ID
   useEffect(() => {
-    const fetchKaryawan = async () => {
-      try {
-        const response = await customFetch.get(`/karyawans/${id}`);
+  const fetchKaryawan = async () => {
+    try {
+      const response = await customFetch.get(`/karyawans/${nik}`);
 
-        console.log("KARYAWAN DETAIL:", response.data);
+      console.log("KARYAWAN DETAIL:", response.data);
 
-        const data = response.data.data ?? response.data;
+      const data = response.data?.data ?? response.data;
 
-        setNik(data.nik ?? "");
-        setNama(data.nama ?? "");
-        setJenisKelamin(data.jenis_kelamin ?? "");
-        setTempatLahir(data.tempat_lahir ?? "");
+      setNama(data.nama ?? "");
+      setJenisKelamin(data.jenis_kelamin ?? "");
+      setTempatLahir(data.tempat_lahir ?? "");
 
-        // Format datetime menjadi YYYY-MM-DD
-        setTanggalLahir(
-          data.tanggal_lahir
-            ? data.tanggal_lahir.substring(0, 10)
-            : ""
-        );
+      setTanggalLahir(
+        data.tanggal_lahir
+          ? data.tanggal_lahir.substring(0, 10)
+          : ""
+      );
 
-        setStatus(data.status ?? "");
-        setAlamat(data.alamat ?? "");
-        setEmail(data.email ?? "");
-        setNoTelp(data.no_telp ?? "");
-      } catch (error) {
-        console.error(
-          "Gagal mengambil data karyawan:",
-          error.response?.data || error
-        );
+      setStatus(data.status ?? "");
+      setAlamat(data.alamat ?? "");
+      setEmail(data.email ?? "");
+      setNoTelp(data.no_telp ?? "");
 
-        toast.error("Gagal mengambil data karyawan");
-      }
-    };
+    } catch (error) {
+      console.error(
+        "Gagal mengambil data karyawan:",
+        error.response?.data || error
+      );
 
+      toast.error("Gagal mengambil data karyawan");
+    }
+  };
+
+  if (nik) {
     fetchKaryawan();
-  }, [id]);
-
+  }
+}, [nik]);
   // Submit update
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     try {
       const response = await customFetch.put(
-        `/karyawans/update/${id}`,
+        `/karyawans/update/${nik}`,
         {
           nik,
           nama,
@@ -81,7 +81,7 @@ const Edit = () => {
       toast.success("Berhasil update data karyawan");
 
       // Kembali ke halaman Detail
-      navigate(`/karyawans/${id}`);
+      navigate(`/karyawans/${nik}`);
     } catch (error) {
       console.error(
         "Update karyawan error:",
@@ -293,7 +293,7 @@ const Edit = () => {
 
           <button
             type="button"
-            onClick={() => navigate(`/karyawans/${id}`)}
+            onClick={() => navigate(`/karyawans/${nik}`)}
             className="bg-gray-500 hover:bg-gray-600 text-white h-12 w-full rounded active:scale-95 transition"
           >
             Batal

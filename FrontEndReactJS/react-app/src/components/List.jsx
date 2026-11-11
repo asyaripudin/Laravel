@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import customFetch from "../Config/db.js";
+import customFetch from "../config/db.js";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router";
 import { FaPlus, FaEye, FaEdit, FaTrash } from "react-icons/fa";
@@ -23,13 +23,20 @@ const List = () => {
   const [search, setSearch] = useState("");
   const [showKaryawans, setShowKaryawans] = useState(false);
   const [filteredKaryawans, setFilteredKaryawans] = useState([]);
-  
+
   const displayedKaryawans = showKaryawans ? filteredKaryawans : karyawans;
   const totalPages = Math.ceil(displayedKaryawans.length / pageSize);
   const startIndex = (currentPage - 1) * pageSize;
   const endIndex = startIndex + pageSize;
   const currentKaryawans = displayedKaryawans.slice(startIndex, endIndex);
-
+  const getUser = () => {
+    try {
+      return JSON.parse(sessionStorage.getItem("user") || "null");
+    } catch {
+      return null;
+    }
+  };
+  const user = getUser();
   /*List*/
   const fetchDataKaryawans = async () => {
     try {
@@ -56,7 +63,7 @@ const List = () => {
     setTelepon("");
     setId("");
     setIsUpdate(false);
-    setIsFormFilled(false);
+    //setIsFormFilled(false);
   };
   /*Add/Edit*/
   const handleInputChange = (setter) => (e) => {
@@ -67,10 +74,12 @@ const List = () => {
   /*Edit*/
   const navigate = useNavigate();
   const handleAdd = () => {
-    navigate(`/karyawans/add`);
+    navigate("/add", {
+      state: { mode: "add-karyawan" },
+    });
   };
-  const handleDetail = (id) => {
-    navigate(`/karyawans/${id}`);
+  const handleDetail = (nik) => {
+    navigate(`/karyawans/${nik}`);
   };
   /*Edit/Add*/
   const handleSubmit = async (e) => {
@@ -78,7 +87,7 @@ const List = () => {
     try {
       if (isUpdate) {
         //update
-        const response = await customFetch.put(`/karyawans/update/${id}`, {
+        const response = await customFetch.put(`/karyawans/update/${nik}`, {
           nik: nik,
           nama: nama,
           jenisKelamin: jenisKelamin,
@@ -113,19 +122,22 @@ const List = () => {
     }
   };
   /*Delete*/
-  const handleDelete = async (paramsId) => {
+  const handleDelete = async (nik) => {
     try {
-      const confirm = window.confirm("Yakin akan menghapus data ini?");
+      const confirm = window.confirm("Yakin akan menonaktifkan user ini?");
+
       if (confirm) {
-        const response = await customFetch.delete(`/karyawans/${paramsId}`, {});
-        toast.success("Data berhasil dihapus");
+        await customFetch.patch(`/users/${nik}/deactivate`);
+
+        toast.success("User berhasil dinonaktifkan");
         fetchDataKaryawans();
       }
-      return;
     } catch (error) {
-      console.log(error);
+      console.error("Gagal menonaktifkan user:", error.response?.data || error);
+      toast.error(error.response?.data?.message || "Gagal menonaktifkan user");
     }
   };
+
   /*Filter*/
   const handleFilter = (e) => {
     e.preventDefault();
@@ -160,38 +172,43 @@ const List = () => {
   }, [search]);
   return (
     <div className="w-full px-6 min-h-screen flex flex-col justify-center">
-      <h4 className="text-center -mt-20 mb-10 text-black text-2xl md:text-2xl lg:text-[32px] leading-none font-bold">
+      <h4 className="text-center mt-2 mb-10 text-black text-2xl md:text-2xl lg:text-[32px] leading-none font-bold">
         Daftar Karyawan
       </h4>
       <div className="w-full max-w-none overflow-x-auto lg:overflow-x-visible mt-5 px-3 rounded-xl shadow-xl">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-5">
           {/* Tombol Tambah */}
-          <button
-            onClick={handleAdd}
-            className="bg-blue-500 hover:bg-blue-600/50 flex items-center justify-center gap-2 text-white font-bold h-12 w-25 rounded active:scale-95"
-          >
-            <FaPlus />
-            Tambah
-          </button>
+          {user?.role === "Admin" && (
+            <button
+              onClick={handleAdd}
+              className="bg-blue-500 hover:bg-blue-600/50 flex items-center justify-center gap-2 text-white font-bold h-12 w-25 rounded active:scale-95"
+            >
+              <FaPlus />
+              Tambah
+            </button>
+          )}
           {/* Pencarian */}
-          <form onSubmit={handleFilter}>
-            <div className="flex gap-3 items-end">
-              <input
-                id="search"
-                type="text"
-                placeholder="Masukkan NIK,Nama, Alamat, Gender atau Status"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="h-12 w-72 border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-              <button
-                type="submit"
-                className="bg-blue-500 hover:bg-blue-600/50 w-32 h-12 rounded-md text-sm text-white font-bold cursor-pointer"
-              >
-                Cari
-              </button>
-            </div>
-          </form>
+          <div className="flex justify-end mb-5">
+            <form onSubmit={handleFilter}>
+              <div className="flex gap-3 items-end">
+                <input
+                  id="search"
+                  type="text"
+                  placeholder="Masukkan NIK, Nama, Alamat, Gender atau Status"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  className="h-12 w-72 border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+
+                <button
+                  type="submit"
+                  className="bg-blue-500 hover:bg-blue-600/50 w-32 h-12 rounded-md text-sm text-white font-bold cursor-pointer"
+                >
+                  Cari
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
         <table className="min-w-max w-full">
           <thead className="bg-blue-500 text-white">
@@ -210,14 +227,16 @@ const List = () => {
               <td className="px-4 py-3 text-left text-xs font-bold">Alamat</td>
               <td className="px-4 py-3 text-left text-xs font-bold">Email</td>
               <td className="px-4 py-3 text-left text-xs font-bold">Telepon</td>
-              <td className="px-4 py-3 text-center text-xs font-bold">
-                Action
-              </td>
+              {user?.role === "Admin" && (
+                <td className="px-4 py-3 text-center text-xs font-bold">
+                  Action
+                </td>
+              )}
             </tr>
           </thead>
           <tbody>
             {currentKaryawans.map((item, index) => (
-              <tr key={item.id}>
+              <tr key={item.nik}>
                 <td className="px-4 py-3 text-center text-xs">
                   {startIndex + index + 1}
                 </td>
@@ -236,23 +255,25 @@ const List = () => {
                 <td className="px-4 py-3 text-left text-xs">{item.alamat}</td>
                 <td className="px-4 py-3 text-left text-xs">{item.email}</td>
                 <td className="px-4 py-3 text-left text-xs">{item.no_telp}</td>
-                <td className="px-4 py-3 text-center justify-center">
-                  <div className="flex gap-x-2 justify-center">
-                    <button
-                      onClick={() => handleDetail(item.id)}
-                      className="bg-blue-500 hover:bg-blue-600/50 py-2 px-2 shadow text-white rounded-lg cursor-pointer"
-                      title="Detail"
-                    >
-                      <FaEye size={12} />
-                    </button>
-                    <button
-                      onClick={() => handleDelete(item.id)}
-                      className="bg-red-500 hover:bg-red-600/50 py-2 px-2 shadow text-white rounded-lg cursor-pointer"
-                    >
-                      <FaTrash size={12} />
-                    </button>
-                  </div>
-                </td>
+                {user?.role === "Admin" && (
+                  <td className="px-4 py-3 text-center justify-center">
+                    <div className="flex gap-x-2 justify-center">
+                      <button
+                        onClick={() => handleDetail(item.nik)}
+                        className="bg-blue-500 hover:bg-blue-600/50 py-2 px-2 shadow text-white rounded-lg cursor-pointer"
+                        title="Detail"
+                      >
+                        <FaEye size={12} />
+                      </button>
+                      <button
+                        onClick={() => handleDelete(item.nik)}
+                        className="bg-red-500 hover:bg-red-600/50 py-2 px-2 shadow text-white rounded-lg cursor-pointer"
+                      >
+                        <FaTrash size={12} />
+                      </button>
+                    </div>
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>

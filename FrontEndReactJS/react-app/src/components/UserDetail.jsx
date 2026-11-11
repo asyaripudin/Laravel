@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import customFetch from "../Config/db.js";
+import customFetch from "../config/db.js";
 
 const UserDetail = () => {
   const { id } = useParams();
@@ -44,6 +44,13 @@ const UserDetail = () => {
           <label className="font-semibold w-40">ID</label>
           <p className="border p-2 rounded bg-gray-100 flex-1">
             {users.id}
+          </p>
+        </div>
+
+        <div className="flex items-center">
+          <label className="font-semibold w-40">NIK</label>
+          <p className="border p-2 rounded bg-gray-100 flex-1">
+            {users.nik}
           </p>
         </div>
 

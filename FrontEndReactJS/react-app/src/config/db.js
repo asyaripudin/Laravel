@@ -1,11 +1,18 @@
 import axios from "axios";
 
-const api=import.meta.env.VITE_API;
-console.log("API BASE URL:", api);
-
 const customFetch = axios.create({
-  baseURL: api,
-  withCredentials: true,
+baseURL: "https://api-laravel-ten.vercel.app/api",
+
+// Mengizinkan browser mengirim dan menerima cookies
+withCredentials: true,
+
+// Dukungan CSRF jika menggunakan Laravel Sanctum
+withXSRFToken: true,
+
+headers: {
+"Content-Type": "application/json",
+Accept: "application/json",
+},
 });
 
-export default customFetch
+export default customFetch;
