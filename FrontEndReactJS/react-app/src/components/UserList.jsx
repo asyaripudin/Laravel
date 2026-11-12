@@ -161,7 +161,7 @@ const UserList = () => {
         Daftar User
       </h4>
       <div className="w-full max-w-none overflow-x-auto lg:overflow-x-visible mt-5 px-3 rounded-xl shadow-xl">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-5">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5 w-full">
           {/* Tombol Tambah */}
             <button
               onClick={handleAdd}
