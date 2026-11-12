@@ -107,7 +107,7 @@ const About = () => {
             </div>
 
             <div className="border rounded-lg p-4 hover:shadow-md transition">
-              <h2 className="font-bold text-gray-700 text-lg">
+              <h2 className="font-bold text-orange-300 text-lg">
                 Cloudflare Pages
               </h2>
               <p className="text-gray-600 text-sm mt-2">
