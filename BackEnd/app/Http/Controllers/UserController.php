@@ -31,6 +31,28 @@ class UserController extends Controller
         return response()->json($users);
     }
 
+    private function generateUsername(string $nama): string
+    {
+        // Mengubah nama menjadi huruf kecil
+        $username = strtolower($nama);
+
+        // Menghapus spasi
+        $username = preg_replace('/\s+/', '', $username);
+
+        // Menghapus karakter selain huruf dan angka
+        $username = preg_replace('/[^a-z0-9]/', '', $username);
+
+        $usernameBaru = $username;
+        $counter = 2;
+
+        // Memeriksa username yang sudah digunakan
+        while (User::where('username', $usernameBaru)->exists()) {
+            $usernameBaru = $username . $counter;
+            $counter++;
+        }
+
+        return $usernameBaru;
+    }
     #[OA\Post(
         path: '/api/users/add',
         summary: 'Membuat user baru',
@@ -80,6 +102,8 @@ class UserController extends Controller
 
     public function store(Request $request): JsonResponse
     {
+        $username = $this->generateUsername($request->nama);
+
         $user = User::create([
             'nik' => $request->nik,
             'username' => $request->username,
@@ -251,17 +275,31 @@ class UserController extends Controller
             )
         ]
     )]
+
     public function GetNik(): JsonResponse
     {
+        // Mengambil tahun berjalan
+        $tahun = date('Y');
+
+        // Mengambil NIK terakhir
         $user = User::orderBy('nik', 'desc')->first();
 
         if (!$user) {
-            return response()->json('2025000001');
+            $nextNik = $tahun . '000001';
+
+            return response()->json($nextNik);
         }
 
-        $nextNik = (int) $user->nik + 1;
+        // Mengambil 6 digit terakhir dari NIK sebelumnya
+        $nomorUrut = (int) substr($user->nik, 4, 6);
 
-        return response()->json((string) $nextNik);
+        // Menambahkan nomor urut +1
+        $nomorBaru = str_pad($nomorUrut + 1, 6, '0', STR_PAD_LEFT);
+
+        // Menggabungkan tahun berjalan dan nomor urut
+        $nextNik = $tahun . $nomorBaru;
+
+        return response()->json($nextNik);
     }
 
     #[
