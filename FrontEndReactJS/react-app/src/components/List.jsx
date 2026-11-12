@@ -176,33 +176,34 @@ const List = () => {
         Daftar Karyawan
       </h4>
       <div className="w-full max-w-none overflow-x-auto lg:overflow-x-visible mt-5 px-3 rounded-xl shadow-xl">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-5">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5 w-full">
           {/* Tombol Tambah */}
           {user?.role === "Admin" && (
             <button
               onClick={handleAdd}
-              className="bg-blue-500 hover:bg-blue-600/50 flex items-center justify-center gap-2 text-white font-bold h-12 w-25 rounded active:scale-95"
+              className="bg-blue-500 hover:bg-blue-600/50 flex items-center justify-center gap-2 text-white font-bold h-11 w-full sm:w-25 rounded active:scale-95"
             >
               <FaPlus />
               Tambah
             </button>
           )}
+
           {/* Pencarian */}
-          <div className="flex justify-end mb-5">
-            <form onSubmit={handleFilter}>
-              <div className="flex gap-3 items-end">
+          <div className="w-full sm:w-auto">
+            <form onSubmit={handleFilter} className="w-full">
+              <div className="flex gap-2 items-center w-full">
                 <input
                   id="search"
                   type="text"
-                  placeholder="Masukkan NIK, Nama, Alamat, Gender atau Status"
+                  placeholder="Cari NIK, Nama, Alamat, Gender atau Status"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="h-12 w-72 border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="h-11 w-full sm:w-64 md:w-72 min-w-0 border border-gray-300 rounded-md py-2 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
 
                 <button
                   type="submit"
-                  className="bg-blue-500 hover:bg-blue-600/50 w-32 h-12 rounded-md text-sm text-white font-bold cursor-pointer"
+                  className="bg-blue-500 hover:bg-blue-600/50 w-20 sm:w-24 shrink-0 h-11 rounded-md text-sm text-white font-bold cursor-pointer"
                 >
                   Cari
                 </button>
@@ -210,6 +211,7 @@ const List = () => {
             </form>
           </div>
         </div>
+
         <table className="min-w-max w-full">
           <thead className="bg-blue-500 text-white">
             <tr>

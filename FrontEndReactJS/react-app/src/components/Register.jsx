@@ -93,7 +93,6 @@ const Register = () => {
     setAlamat("");
     setEmail("");
     setNoTelp("");
-    // setPhoto(null);
     setPhotoUrl("");
     setPreviewPhoto("");
   };
