@@ -162,7 +162,7 @@ const UserList = () => {
       </h4>
       <div className="w-full max-w-none overflow-x-auto lg:overflow-x-visible mt-5 px-3 rounded-xl shadow-xl">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5 w-full">
-          {/* Tombol Tambah */}
+          {/* Tombol Tambah 
             <button
               onClick={handleAdd}
               className="bg-blue-500 hover:bg-blue-600/50 flex items-center justify-center gap-2 text-white font-bold h-11 w-full sm:w-25 rounded active:scale-95"
@@ -170,6 +170,7 @@ const UserList = () => {
               <FaPlus />
               Tambah
             </button>
+          */}
           {/* Pencarian */}
           <div className="w-full sm:w-auto">
           <form onSubmit={handleFilter} className="w-full">
