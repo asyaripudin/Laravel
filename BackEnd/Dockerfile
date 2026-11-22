@@ -28,6 +28,12 @@ WORKDIR /var/www/html
 # Copy source code
 COPY . .
 
+# Buat direktori Laravel yang diperlukan
+RUN mkdir -p bootstrap/cache \
+    storage/framework/cache \
+    storage/framework/sessions \
+    storage/framework/views \
+    storage/logs
 # Install dependency Laravel
 RUN composer install \
     --no-dev \
